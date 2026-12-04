@@ -6,7 +6,7 @@ const root = process.argv[2] || "public";
 const segmenter = new Intl.Segmenter("zh-Hant", { granularity: "word" });
 
 function joinWords(text) {
-  const clean = text.split(JOINER).join("");
+  const clean = text.replaceAll(JOINER, "");
   let out = "";
   for (const part of segmenter.segment(clean)) {
     out += part.isWordLike ? [...part.segment].join(JOINER) : part.segment;

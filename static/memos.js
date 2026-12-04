@@ -1,28 +1,33 @@
-(function () {
-  var mount = document.getElementById("memos");
-  var pool = document.getElementById("memos-pool");
+(() => {
+  const mount = document.getElementById("memos");
+  const pool = document.getElementById("memos-pool");
   if (!mount || !pool) {
     return;
   }
-  var items = pool.content.children;
+
+  const items = pool.content.children;
   if (!items.length) {
     return;
   }
-  var node = items[Math.floor(Math.random() * items.length)].cloneNode(true);
-  var image = node.querySelector("img");
+
+  const node = items[Math.floor(Math.random() * items.length)].cloneNode(true);
+  const image = node.querySelector("img");
+
   node.style.visibility = "hidden";
   if (image) {
-    image.onload = function () {
+    image.addEventListener("load", () => {
       node.style.visibility = "";
-    };
-    image.onerror = function () {
-      mount.removeChild(node);
-    };
+    });
+    image.addEventListener("error", () => {
+      node.remove();
+    });
   } else {
     node.style.visibility = "";
   }
-  mount.appendChild(node);
-  if (image && image.complete) {
+
+  mount.append(node);
+
+  if (image?.complete) {
     node.style.visibility = "";
   }
 })();

@@ -1,8 +1,9 @@
-(function () {
-  var root = document.documentElement;
-  var toggle = document.getElementById("theme-toggle");
-  var label = document.getElementById("theme-label");
-  var stored = null;
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  const label = document.getElementById("theme-label");
+
+  let stored = null;
   try {
     stored = localStorage.getItem("theme");
   } catch {}
@@ -10,37 +11,39 @@
     root.setAttribute("data-theme", stored);
   }
 
-  function system() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (!toggle) {
+    return;
   }
 
-  function current() {
-    return root.getAttribute("data-theme") || system();
-  }
+  const system = () =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-  function sync() {
-    var dark = current() === "dark";
+  const current = () => root.getAttribute("data-theme") ?? system();
+
+  const sync = () => {
+    const dark = current() === "dark";
     toggle.checked = dark;
     if (label) {
       label.textContent = dark ? "淺色" : "深色";
     }
-  }
+  };
 
-  if (!toggle) {
-    return;
-  }
   sync();
-  toggle.addEventListener("change", function () {
-    var next = toggle.checked ? "dark" : "light";
+
+  toggle.addEventListener("change", () => {
+    const next = toggle.checked ? "dark" : "light";
     root.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
     } catch {}
     sync();
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
-    if (!root.getAttribute("data-theme")) {
-      sync();
-    }
-  });
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+      if (!root.getAttribute("data-theme")) {
+        sync();
+      }
+    });
 })();
