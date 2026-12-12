@@ -41,7 +41,7 @@ body {
   max-width: 42rem;
   background: var(--background);
   color: var(--foreground);
-  font-family: "Kiwi Maru", sans-serif;
+  font-family: "Kiwi Maru", sans-serif, "Noto Color Emoji";
   line-height: 1.7;
   overflow-wrap: break-word;
   overflow-x: hidden;
@@ -182,7 +182,7 @@ label.switch em {
 time {
   color: var(--foreground);
   opacity: .8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, "Noto Color Emoji";
 }
 
 ul.archive {
@@ -301,7 +301,7 @@ pre {
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, "Noto Color Emoji";
   overflow-wrap: break-word;
 }
 

@@ -20,10 +20,10 @@
 <ul class="archive">
 {% set blog = get_section(path="blog/_index.md") %}
 {% for page in blog.pages %}
-<li><time datetime="{{ page.date }}">{{ page.date }}</time> <a href="{{ page.permalink }}">{{ page.title }}</a>{% if page.extra.subtitle %} <span class="subtitle">{{ page.extra.subtitle }}</span>{% endif %}</li>
+<li><time datetime="{{ page.date }}">{{ page.date }}</time> <a href="{{ page.path }}">{{ page.title }}</a>{% if page.extra.subtitle %} <span class="subtitle">{{ page.extra.subtitle }}</span>{% endif %}</li>
 {% endfor %}
 </ul>
 {% endblock %}
 {% block scripts %}
-<script defer src="{{ get_url(path='memos.js', trailing_slash=false) }}"></script>
+<script defer src="{{ get_url(path='memos.js', trailing_slash=false) | replace(from=config.base_url, to='') }}"></script>
 {% endblock %}

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Redirect</title>
+{% set without_scheme = url | split(pat="://") | nth(n=1) %}
+{% set host = without_scheme | split(pat="/") | first %}
+{% set target = without_scheme | replace(from=host, to="") %}
+<script>
+  const target = "{{ target | safe }}";
+  const hash = window.location.hash || "";
+  window.location.replace(target + hash);
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0; url={{ target | safe }}">
+</noscript>
+<p><a href="{{ target | safe }}">Click here</a> to be redirected.</p>
