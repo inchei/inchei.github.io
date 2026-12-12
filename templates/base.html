@@ -16,29 +16,49 @@
 {% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) }}">
 <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg', trailing_slash=false) }}">
 <link rel="alternate" type="application/atom+xml" href="{{ get_url(path='atom.xml', trailing_slash=false) }}" title="RSS">
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
 </head>
 <body>
-<header>
+<header{% if page is defined and page.extra.cover %} class="has-cover"{% endif %}>
 {% block header %}{% endblock %}
 </header>
 <main>
 {% block content %}{% endblock %}
 </main>
 <footer>
+{% if section is defined and section.path == "/" %}
 <details>
-<summary>Links</summary>
+<summary>別的博客</summary>
 <ul>
 {% for link in config.extra.links %}
 <li><a href="{{ link.url }}" target="_blank">{{ link.name }}</a> — {{ link.description }}</li>
 {% endfor %}
 </ul>
 </details>
-<p>&copy; {{ config.extra.author }} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a> <a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">RSS</a> <label class="switch"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
+{% endif %}
+<details>
+<summary>可用地址</summary>
+{% set path = current_url | replace(from=config.base_url, to="") | trim_end(pat="/") %}
+<ul>
+<li>GitHub Pages：<a href="https://inchei.github.io{{ path }}" target="_blank">inchei.github.io{{ path }}</a></li>
+<li><a href="https://yggdrasil-network.github.io" target="_blank">Yggdrasil</a>：<a href="http://[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ path }}" target="_blank">[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ path }}</a></li>
+<li><a href="https://i2pd.website" target="_blank">i2p</a>：<a href="http://yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ path }}">yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ path }}</a> / <a href="http://iccci.i2p{{ path }}" target="_blank">iccci.i2p{{ path }}</a></li>
+<li><a href="https://www.torproject.org" target="_blank">Tor</a>：<a href="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ path }}" target="_blank">3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ path }}</a></li>
+</ul>
+</details>
+<p class="copyright">&copy; {{ config.extra.author }} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a>
+·
+<a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">RSS</a>
+<label class="switch" id="theme-switch"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
+<noscript>
+  <style>
+    #theme-switch { display: none; }
+  </style>
+</noscript>
 </footer>
 {% block scripts %}{% endblock %}
 <script defer src="{{ get_url(path='theme.js', trailing_slash=false) }}"></script>

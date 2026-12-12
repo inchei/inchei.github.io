@@ -5,7 +5,7 @@
 {% endblock %}
 {% block content %}
 <div id="memos"></div>
-{% set memos_pool = load_data(url="https://memos.iccci.cc.cd/api/v1/memos?pageSize=100&filter=tag%20in%20%5B%27%E5%9B%BE%27%5D", format="json") %}
+{% set memos_pool = load_data(url="https://memos.iccci.cc.cd/api/memos?pageSize=100&filter=tag%20in%20%5B%22%E5%9B%BE%22%5D", format="json") %}
 {% if memos_pool.memos %}
 <template id="memos-pool">
 {% for memo in memos_pool.memos %}

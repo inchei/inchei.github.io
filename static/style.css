@@ -35,27 +35,26 @@ html {
 
 body {
   font-size: 20px;
-  margin-top: 0;
-  margin-right: auto;
-  margin-bottom: 0;
-  margin-left: auto;
-  padding-top: 0;
-  padding-right: 1rem;
-  padding-bottom: 0;
-  padding-left: 1rem;
+  margin-block: 0;
+  margin-inline: auto;
+  padding-inline: 1rem;
   max-width: 42rem;
   background: var(--background);
   color: var(--foreground);
-  font-family: "Huninn", ui-monospace, monospace;
+  font-family: "Kiwi Maru", sans-serif;
   line-height: 1.7;
-  word-wrap: break-word;
   overflow-wrap: break-word;
   overflow-x: hidden;
 }
 
 footer {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding-block: 1rem;
+  font-size: .85em;
+}
+
+.copyright {
+  display: flex;
+  gap: 5px;
 }
 
 header {
@@ -68,7 +67,6 @@ h2,
 h3,
 h4 {
   line-height: 1.4;
-  overflow-wrap: break-word;
 }
 
 .logo {
@@ -80,26 +78,16 @@ h1.a11y {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin-top: -1px;
-  margin-right: -1px;
-  margin-bottom: -1px;
-  margin-left: -1px;
-  padding-top: 0;
-  padding-right: 0;
-  padding-bottom: 0;
-  padding-left: 0;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border-width: 0;
-  border-style: none;
+  border: 0;
 }
 
 p.logo {
-  margin-top: 0;
-  margin-right: 0;
-  margin-bottom: 3rem;
-  margin-left: 0;
+  margin: 0 0 3rem;
 }
 
 .logo span {
@@ -119,7 +107,7 @@ p.logo {
   color: var(--foreground);
 }
 
-header:has(div.cover) {
+header.has-cover {
   min-height: 150px;
 }
 
@@ -130,23 +118,21 @@ a {
 
 a:hover {
   text-decoration-line: underline;
-  text-underline-offset: 0.25em;
+  text-underline-offset: .25em;
 }
 
 label.switch {
   display: inline-block;
   vertical-align: middle;
   cursor: pointer;
+  margin-left: auto;
 }
 
 label.switch input {
   position: absolute;
   width: 2rem;
   height: 1.1rem;
-  margin-top: 0;
-  margin-right: 0;
-  margin-bottom: 0;
-  margin-left: 0;
+  margin: 0;
   opacity: 0;
 }
 
@@ -155,8 +141,7 @@ label.switch span {
   position: relative;
   width: 2rem;
   height: 1.1rem;
-  border-width: 1px;
-  border-style: solid;
+  border: 1px solid GrayText;
   border-color: color-mix(in srgb, var(--foreground) 55%, transparent);
   border-radius: 1rem;
   vertical-align: middle;
@@ -165,66 +150,59 @@ label.switch span {
 label.switch span::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset-block: 0;
   left: 1px;
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-top: auto;
-  margin-bottom: auto;
+  width: .8rem;
+  height: .8rem;
+  margin-block: auto;
   border-radius: 50%;
+  background: GrayText;
   background: color-mix(in srgb, var(--foreground) 55%, transparent);
 }
 
 label.switch input:checked + span::before {
-  left: calc(100% - 0.8rem - 1px);
+  left: calc(100% - .8rem - 1px);
   background: var(--foreground);
 }
 
 label.switch input:focus-visible + span {
-  outline-width: 2px;
-  outline-style: solid;
-  outline-color: var(--foreground);
+  outline: 2px solid var(--foreground);
 }
 
 label.switch em {
-  margin-left: 0.4rem;
-  padding-right: 0.3rem;
-  padding-left: 0.3rem;
+  margin-left: .4rem;
+  padding-inline: .3rem;
   background: var(--foreground);
   color: var(--background);
-  font-size: 0.85em;
+  font-size: .85em;
   font-style: normal;
   vertical-align: middle;
 }
 
 time {
   color: var(--foreground);
-  opacity: 0.8;
+  opacity: .8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 ul.archive {
   list-style: none;
-  padding-top: 0;
-  padding-right: 0;
-  padding-bottom: 0;
-  padding-left: 0;
+  padding: 0;
 }
 
 ul.archive li {
-  margin-top: 0.3rem;
-  margin-bottom: 0.3rem;
-  overflow-wrap: break-word;
+  margin-block: .3rem;
 }
 
 ul.archive time {
-  margin-right: 0.75rem;
+  margin-right: .75rem;
+  font-size: .85em;
 }
 
 ul.archive .subtitle {
-  font-size: 0.85em;
+  font-size: .85em;
   color: var(--foreground);
-  opacity: 0.8;
+  opacity: .8;
 }
 
 img,
@@ -234,29 +212,21 @@ video {
 }
 
 @media (prefers-color-scheme: dark) {
-  img {
-    filter: brightness(0.7);
+  img:not(:hover) {
+    filter: brightness(.7);
   }
 }
 
-html[data-theme="dark"] img {
-  filter: brightness(0.7);
+html[data-theme="dark"] img:not(:hover) {
+  filter: brightness(.7);
 }
 
 html[data-theme="light"] img {
   filter: none;
 }
 
-img:hover {
-  filter: none;
-}
-
-html[data-theme="dark"] img:hover {
-  filter: none;
-}
-
 h1 span.subtitle {
-  font-size: 0.6em;
+  font-size: .6em;
   font-weight: normal;
 }
 
@@ -269,32 +239,26 @@ img.cover {
 
 div.cover {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
+  inset: 0 calc(50% - 50vw);
   z-index: -1;
 }
 
 article figure {
-  margin-top: 1.5rem;
-  margin-right: 0;
-  margin-bottom: 1.5rem;
-  margin-left: 0;
+  margin-block: 1.5rem;
+  margin-inline: 0;
   text-align: center;
 }
 
 article figure img {
   display: block;
-  margin-right: auto;
-  margin-left: auto;
+  margin-inline: auto;
 }
 
 article figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.85em;
+  margin-top: .5rem;
+  font-size: .85em;
   color: var(--foreground);
-  opacity: 0.8;
+  opacity: .8;
 }
 
 article img {
@@ -303,10 +267,7 @@ article img {
 
 div.zoom-overlay {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: 10;
   overflow: auto;
   background: var(--background);
@@ -314,16 +275,10 @@ div.zoom-overlay {
 
 div.zoom-overlay img {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   max-width: 100%;
   max-height: 100%;
-  margin-top: auto;
-  margin-right: auto;
-  margin-bottom: auto;
-  margin-left: auto;
+  margin: auto;
   cursor: zoom-out;
 }
 
@@ -334,19 +289,14 @@ html.js #memos {
 #memos img {
   display: block;
   max-height: 400px;
-  margin-right: auto;
-  margin-left: auto;
+  margin-inline: auto;
 }
 
 pre {
   background: var(--code-bg);
-  padding-top: 0.75rem;
-  padding-right: 0.75rem;
-  padding-bottom: 0.75rem;
-  padding-left: 0.75rem;
+  padding: .75rem;
   overflow-x: auto;
-  border-width: 1px;
-  border-style: solid;
+  border: 1px solid var(--border);
   border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
 }
 
@@ -357,7 +307,6 @@ code {
 
 pre code {
   overflow-wrap: normal;
-  word-wrap: normal;
 }
 
 html[data-theme="dark"] pre.giallo {
@@ -370,6 +319,7 @@ html[data-theme="light"] pre.giallo {
 
 .giallo-l {
   display: inline-block;
+  min-height: 1.7em;
   min-height: 1lh;
   width: 100%;
 }
@@ -377,33 +327,36 @@ html[data-theme="light"] pre.giallo {
 .giallo-ln {
   display: inline-block;
   user-select: none;
-  margin-right: 0.4em;
-  padding-top: 0.4em;
-  padding-right: 0.4em;
-  padding-bottom: 0.4em;
-  padding-left: 0.4em;
+  margin-right: .4em;
+  padding: .4em;
   min-width: 3ch;
   text-align: right;
-  opacity: 0.8;
+  opacity: .8;
+}
+
+blockquote,
+article aside {
+  margin-block: 1rem;
+  margin-inline: 0;
+  border-left: 3px solid var(--border);
+  color: var(--foreground);
+  opacity: .8;
 }
 
 blockquote {
-  margin-top: 1rem;
-  margin-right: 0;
-  margin-bottom: 1rem;
-  margin-left: 0;
   padding-left: 1rem;
-  border-left-width: 3px;
-  border-left-style: solid;
-  border-left-color: var(--border);
-  color: var(--foreground);
-  opacity: 0.8;
+}
+
+article aside {
+  padding-left: .75rem;
+  font-size: .85em;
+  line-height: 1.6;
 }
 
 del,
 s {
   color: var(--foreground);
-  opacity: 0.6;
+  opacity: .6;
 }
 
 table {
@@ -415,37 +368,15 @@ table {
 
 th,
 td {
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--border);
-  padding-top: 0.4rem;
-  padding-right: 0.6rem;
-  padding-bottom: 0.4rem;
-  padding-left: 0.6rem;
-}
-
-article aside {
-  margin-top: 1rem;
-  margin-right: 0;
-  margin-bottom: 1rem;
-  margin-left: 0;
-  padding-left: 0.75rem;
-  border-left-width: 3px;
-  border-left-style: solid;
-  border-left-color: var(--border);
-  font-size: 0.85em;
-  line-height: 1.6;
-  color: var(--foreground);
-  opacity: 0.8;
+  border: 1px solid var(--border);
+  padding-block: .4rem;
+  padding-inline: .6rem;
 }
 
 @media (min-width: 45rem) {
   article aside {
     float: left;
     width: 14rem;
-    margin-top: 0.2rem;
-    margin-right: 1rem;
-    margin-bottom: 0.5rem;
-    margin-left: 0;
+    margin: .2rem 1rem .5rem 0;
   }
 }
