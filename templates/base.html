@@ -14,6 +14,8 @@
 <title>牙子集</title>
 {% if config.description %}<meta name="description" content="{{ config.description }}">{% endif %}
 {% endif %}
+{% set path = current_url | replace(from=config.base_url, to="") | trim_end(pat="/") %}
+<meta http-equiv="onion-location" content="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ path }}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
@@ -42,7 +44,6 @@
 {% endif %}
 <details>
 <summary>可用地址</summary>
-{% set path = current_url | replace(from=config.base_url, to="") | trim_end(pat="/") %}
 <ul>
 <li>GitHub Pages：<a href="https://inchei.github.io{{ path }}" target="_blank">inchei.github.io{{ path }}</a></li>
 <li><a href="https://yggdrasil-network.github.io" target="_blank">Yggdrasil</a>：<a href="http://[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ path }}" target="_blank">[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ path }}</a></li>
