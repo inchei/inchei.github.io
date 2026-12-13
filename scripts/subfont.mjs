@@ -1,0 +1,258 @@
+import { spawn } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
+const concurrency = Math.max(1, Number(process.env.SUBFONT_CONCURRENCY ?? 4));
+const runtimeText = "淺";
+
+const OPTIONS_KEY = `formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
+
+const cacheDir = path.join(repoRoot, "static", "subfont");
+const cacheManifest = path.join(cacheDir, "manifest.json");
+const cacheStyle = path.join(cacheDir, "style.css");
+
+function sha256(...parts) {
+  const hash = crypto.createHash("sha256");
+  for (const part of parts) {
+    hash.update(part);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function readBaseUrl() {
+  const toml = fs.readFileSync(path.join(repoRoot, "zola.toml"), "utf8");
+  const match = toml.match(/^\s*base_url\s*=\s*"([^"]+)"/m);
+  if (!match) {
+    throw new Error("base_url not found in zola.toml");
+  }
+  return match[1];
+}
+
+function findPages(directory) {
+  const pages = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      pages.push(...findPages(full));
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith(".html") &&
+      fs.readFileSync(full, "utf8").includes('rel="stylesheet" href="/style.css"')
+    ) {
+      pages.push(path.relative(root, full));
+    }
+  }
+  return pages.sort();
+}
+
+function inputHash() {
+  const parts = [OPTIONS_KEY, fs.readFileSync(path.join(repoRoot, "static", "style.css"))];
+  for (const name of ["kiwi-maru.woff2", "seal.woff2", "seal.woff"]) {
+    const file = path.join(repoRoot, "static", "fonts", name);
+    if (fs.existsSync(file)) {
+      parts.push(fs.readFileSync(file));
+    }
+  }
+  const subfontPackage = path.join(
+    repoRoot,
+    "node_modules",
+    "@turntrout",
+    "subfont",
+    "package.json",
+  );
+  parts.push(JSON.parse(fs.readFileSync(subfontPackage, "utf8")).version);
+  return sha256(...parts);
+}
+
+function pageHash(baseHash, html) {
+  return sha256(baseHash, html.replace(/<link rel="stylesheet" href="\/subfont\/[^"]*">/g, ""));
+}
+
+function readManifest() {
+  try {
+    return JSON.parse(fs.readFileSync(cacheManifest, "utf8"));
+  } catch {
+    return { version: 1, pages: {} };
+  }
+}
+
+function runSubfont(page, workDir) {
+  const binary = path.join(repoRoot, "node_modules", ".bin", "subfont");
+  const args = [
+    path.join(workDir, page),
+    "--root",
+    workDir,
+    "--canonical-root",
+    readBaseUrl(),
+    "--in-place",
+    "--no-fallbacks",
+    "--font-display",
+    "swap",
+    "--formats",
+    "woff2",
+    "--text",
+    runtimeText,
+    "--concurrency",
+    "1",
+    "--silent",
+  ];
+
+  return new Promise((resolve, reject) => {
+    const child = spawn(binary, args, { cwd: repoRoot });
+    let output = "";
+    child.stdout.on("data", (chunk) => (output += chunk));
+    child.stderr.on("data", (chunk) => (output += chunk));
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code === 0) {
+        resolve(output);
+      } else {
+        reject(new Error(`subfont exited with ${code}\n${output}`));
+      }
+    });
+  });
+}
+
+const pagePaths = findPages(root);
+if (pagePaths.length === 0) {
+  throw new Error(`no pages with a stylesheet found under ${root}`);
+}
+
+const baseHash = inputHash();
+const oldManifest = readManifest();
+const newPages = {};
+const todo = [];
+const cached = [];
+
+const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "subfont-"));
+const pristine = path.join(tempRoot, "pristine");
+fs.cpSync(root, pristine, { recursive: true });
+fs.mkdirSync(cacheDir, { recursive: true });
+const subfontOut = path.join(root, "subfont");
+fs.mkdirSync(subfontOut, { recursive: true });
+
+for (const page of pagePaths) {
+  const full = path.join(root, page);
+  const html = fs.readFileSync(full, "utf8");
+  const hash = pageHash(baseHash, html);
+  const old = oldManifest.pages?.[page];
+  if (old?.hash === hash && fs.existsSync(path.join(cacheDir, old.css))) {
+    newPages[page] = old;
+    cached.push(page);
+    fs.copyFileSync(path.join(cacheDir, old.css), path.join(subfontOut, old.css));
+    const link = `<link rel="stylesheet" href="/subfont/${old.css}">`;
+    if (!html.includes(link)) {
+      fs.writeFileSync(
+        full,
+        html.replace(
+          '<link rel="stylesheet" href="/style.css">',
+          `${link}<link rel="stylesheet" href="/style.css">`,
+        ),
+      );
+    }
+  } else {
+    todo.push({ page, hash });
+  }
+}
+
+let next = 0;
+let done = 0;
+let styleMerged = false;
+let failed = false;
+
+async function worker() {
+  while (!failed && next < todo.length) {
+    const { page, hash } = todo[next++];
+    const workDir = fs.mkdtempSync(path.join(tempRoot, "page-"));
+    const started = Date.now();
+    try {
+      fs.cpSync(pristine, workDir, { recursive: true });
+      await runSubfont(page, workDir);
+
+      fs.copyFileSync(path.join(workDir, page), path.join(root, page));
+
+      const pageSubfont = path.join(workDir, "subfont");
+      let cssName = null;
+      if (fs.existsSync(pageSubfont)) {
+        for (const file of fs.readdirSync(pageSubfont)) {
+          const source = path.join(pageSubfont, file);
+          if (/^fonts-[a-f0-9]+\.css$/.test(file)) {
+            const css = fs
+              .readFileSync(source, "utf8")
+              .replace(/;?unicode-range:[^}]*/g, "");
+            fs.writeFileSync(path.join(subfontOut, file), css);
+            fs.writeFileSync(path.join(cacheDir, file), css);
+            cssName = file;
+          } else if (/\.woff2?$/.test(file)) {
+            fs.copyFileSync(source, path.join(subfontOut, file));
+            fs.copyFileSync(source, path.join(cacheDir, file));
+          }
+        }
+      }
+
+      if (cssName) {
+        newPages[page] = { hash, css: cssName };
+      }
+
+      if (!styleMerged && cssName) {
+        const rewritten = fs.readFileSync(path.join(workDir, "style.css"));
+        fs.writeFileSync(path.join(root, "style.css"), rewritten);
+        fs.writeFileSync(cacheStyle, rewritten);
+        styleMerged = true;
+      }
+
+      done += 1;
+      const seconds = ((Date.now() - started) / 1000).toFixed(1);
+      console.log(
+        `[${done}/${todo.length}] ${page} (${seconds}s)` +
+          (cached.length ? `, ${cached.length} cached` : ""),
+      );
+    } catch (error) {
+      failed = true;
+      throw error;
+    } finally {
+      fs.rmSync(workDir, { recursive: true, force: true });
+    }
+  }
+}
+
+try {
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, todo.length) }, worker),
+  );
+
+  if (!styleMerged && fs.existsSync(cacheStyle)) {
+    fs.copyFileSync(cacheStyle, path.join(root, "style.css"));
+  }
+
+  const keep = new Set(Object.values(newPages).map((entry) => entry.css));
+  for (const file of fs.readdirSync(cacheDir)) {
+    if (file.startsWith("fonts-") && file.endsWith(".css") && !keep.has(file)) {
+      fs.rmSync(path.join(cacheDir, file), { force: true });
+    }
+  }
+
+  const manifest = { version: 1, pages: newPages };
+  const tempManifest = `${cacheManifest}.tmp`;
+  fs.writeFileSync(tempManifest, `${JSON.stringify(manifest, null, 2)}\n`);
+  fs.renameSync(tempManifest, cacheManifest);
+
+  console.log(
+    "subfont: %d pages (%d reused, %d regenerated), %d cached stylesheets",
+    pagePaths.length,
+    cached.length,
+    done,
+    Object.keys(newPages).length,
+  );
+} finally {
+  fs.rmSync(tempRoot, { recursive: true, force: true });
+}

@@ -1,0 +1,13 @@
+{
+  "name": "iccci-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "zola build && node scripts/wordjoin.cjs && node scripts/subfont.mjs",
+    "subfont": "node scripts/subfont.mjs"
+  },
+  "packageManager": "pnpm@12.28.0",
+  "devDependencies": {
+    "@turntrout/subfont": "^1.13.0"
+  }
+}

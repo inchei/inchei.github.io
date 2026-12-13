@@ -8,6 +8,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Kiwi Maru";
+  src: url("fonts/kiwi-maru.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --background: Canvas;
@@ -41,7 +49,7 @@ body {
   max-width: 42rem;
   background: var(--background);
   color: var(--foreground);
-  font-family: "Kiwi Maru", sans-serif, "Noto Color Emoji";
+  font-family: "Kiwi Maru", sans-serif;
   line-height: 1.7;
   overflow-wrap: break-word;
   overflow-x: hidden;
@@ -182,7 +190,7 @@ label.switch em {
 time {
   color: var(--foreground);
   opacity: .8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, "Noto Color Emoji";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 ul.archive {
@@ -301,7 +309,7 @@ pre {
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, "Noto Color Emoji";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   overflow-wrap: break-word;
 }
 
@@ -357,6 +365,11 @@ del,
 s {
   color: var(--foreground);
   opacity: .6;
+}
+
+strong {
+  color: var(--background);
+  background: var(--foreground);
 }
 
 table {
