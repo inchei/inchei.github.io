@@ -49,7 +49,12 @@ jobs:
 
       - name: Build
         working-directory: .
-        run: pnpm build
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            pnpm build --skip-memos
+          else
+            pnpm build
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
