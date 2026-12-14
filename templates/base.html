@@ -20,6 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg', trailing_slash=false) | replace(from=config.base_url, to='') }}">
 <link rel="alternate" type="application/atom+xml" href="{{ get_url(path='atom.xml', trailing_slash=false) | replace(from=config.base_url, to='') }}" title="RSS">
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
+<noscript><style>.noscript { display: none; }</style></noscript>
 </head>
 <body>
 <header{% if page is defined and page.extra.cover %} class="has-cover"{% endif %}>
@@ -52,11 +53,6 @@
 ·
 <a href="{{ get_url(path='atom.xml', trailing_slash=false) | replace(from=config.base_url, to='') }}">RSS</a>
 <label class="switch noscript"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
-<noscript>
-  <style>
-    .noscript { display: none; }
-  </style>
-</noscript>
 </footer>
 {% block scripts %}{% endblock %}
 <script defer src="{{ get_url(path='theme.js', trailing_slash=false) | replace(from=config.base_url, to='') }}"></script>

@@ -276,12 +276,10 @@ div.zoom-overlay img {
   cursor: zoom-out;
 }
 
-html.js #memos {
-  height: 400px;
-}
-
-#memos img {
+#memos img,
+#memos-fallback img {
   display: block;
+  width: auto;
   max-height: 400px;
   margin-inline: auto;
 }

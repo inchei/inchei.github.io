@@ -5,6 +5,7 @@
 {% endblock %}
 {% block content %}
 <div class="noscript" id="memos"></div>
+<noscript><div id="memos-fallback"><a href="https://memos.iccci.cc.cd/memos/UcRbnhcZBQ97yJqpxGT9Uk" target="_blank"><img src="/images/memos/aPPAP6WnoiAoh5csoecxea.webp" alt=""></a></div></noscript>
 {% set memos_pool = load_data(path="static/memos.json", format="json") %}
 {% if memos_pool %}
 <template id="memos-pool">
@@ -13,13 +14,11 @@
 {% endfor %}
 </template>
 {% endif %}
+<script src="{{ get_url(path='memos.js', trailing_slash=false) | replace(from=config.base_url, to='') }}"></script>
 <ul class="archive">
 {% set blog = get_section(path="blog/_index.md") %}
 {% for page in blog.pages %}
 <li><time datetime="{{ page.date }}">{{ page.date }}</time> <a href="{{ page.path }}">{{ page.title }}</a>{% if page.extra.subtitle %} <span class="subtitle">{{ page.extra.subtitle }}</span>{% endif %}</li>
 {% endfor %}
 </ul>
-{% endblock %}
-{% block scripts %}
-<script defer src="{{ get_url(path='memos.js', trailing_slash=false) | replace(from=config.base_url, to='') }}"></script>
 {% endblock %}
