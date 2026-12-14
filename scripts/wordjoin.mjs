@@ -1,5 +1,5 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
 const JOINER = "\u2060";
 const root = process.argv[2] || "public";

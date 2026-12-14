@@ -15,7 +15,7 @@ const steps = [
   ...(!skipMemos ? [["node", ["scripts/memos.mjs"]]] : []),
   ["bash", ["scripts/images.sh"]],
   ["hugo", ["--noBuildLock"]],
-  ["node", ["scripts/wordjoin.cjs"]],
+  ["node", ["scripts/wordjoin.mjs"]],
   ["node", ["scripts/subfont.mjs"]],
 ];
 
