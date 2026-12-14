@@ -9,14 +9,6 @@
   const current = () => root.getAttribute("data-theme") ?? system();
   const opposite = (theme) => (theme === "dark" ? "light" : "dark");
 
-  let stored = null;
-  try {
-    stored = localStorage.getItem("theme");
-  } catch {}
-  if (stored === "dark" || stored === "light") {
-    root.setAttribute("data-theme", stored);
-  }
-
   if (!toggle) {
     return;
   }
