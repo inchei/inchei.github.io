@@ -7,7 +7,7 @@ function picture(match) {
   // Leave existing picture elements alone when the script is run again.
   if (match.startsWith("<picture")) return match;
 
-  const src = match.match(/\bsrc="(\/images\/[^"?#]+\.(?:png|jpe?g|gif))"/i)?.[1];
+  const src = match.match(/\bsrc="(\/images\/[^"?#]+\.(?:png|jpe?g|gif|webp))"/i)?.[1];
   if (!src) return match;
 
   const ext = path.extname(src);

@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 
 const root = path.resolve(process.argv[2] ?? "static/images");
-const originals = new Set([".jpg", ".jpeg", ".png", ".gif"]);
+const originals = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp"]);
 let generated = 0;
 
 function run(command, args) {
@@ -62,12 +62,14 @@ function animatedAvif(source) {
 
 function walk(directory) {
   const entries = fs.readdirSync(directory, { withFileTypes: true });
-  const stems = new Set();
+  const stems = new Map();
   for (const entry of entries) {
     if (!entry.isFile() || !originals.has(path.extname(entry.name).toLowerCase())) continue;
     const stem = entry.name.slice(0, -path.extname(entry.name).length);
+    const ext = path.extname(entry.name).toLowerCase();
+    if (ext === ".webp") continue;
     if (stems.has(stem)) throw new Error(`multiple originals for ${path.join(directory, stem)}`);
-    stems.add(stem);
+    stems.set(stem, ext);
   }
   for (const entry of entries) {
     const file = path.join(directory, entry.name);
@@ -75,17 +77,30 @@ function walk(directory) {
       walk(file);
     } else if (entry.isFile() && originals.has(path.extname(file).toLowerCase())) {
       const gif = path.extname(file).toLowerCase() === ".gif";
-      make(file, ".jxl", "cjxl", (input, output) => [input, output, "--lossless_jpeg=0", "-d", "1", "-e", "7"]);
-      // avifenc writes a separate alpha auxiliary item for transparent images.
-      if (gif) animatedAvif(file);
-      else make(file, ".avif", "avifenc", (input, output) =>
-        ["-j", "4", "-s", "8", "-q", "70", "--qalpha", "100", input, output]);
-      make(file, ".webp", "ffmpeg", (input, output) => [
-        "-hide_banner", "-loglevel", "error", "-y", "-i", input,
-        "-an", "-c:v", gif ? "libwebp_anim" : "libwebp",
-        ...(gif ? ["-loop", "0", "-q:v", "82"] : ["-quality", "82", "-compression_level", "6"]),
-        "-f", "webp", output,
-      ]);
+      const webp = path.extname(file).toLowerCase() === ".webp";
+      if (webp && stems.has(entry.name.slice(0, -5))) continue;
+      const base = file.slice(0, -path.extname(file).length);
+      const needsWebpConversion = webp && [".jxl", ".avif"].some(ext =>
+        !fs.existsSync(base + ext) || fs.statSync(base + ext).mtimeMs < fs.statSync(file).mtimeMs);
+      // A WebP original is the WebP rung; decode it only if another format needs regeneration.
+      const converted = needsWebpConversion ? fs.mkdtempSync(path.join(os.tmpdir(), "blog-webp-")) : null;
+      const input = converted ? path.join(converted, "source.png") : file;
+      try {
+        if (converted) run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", file, "-frames:v", "1", input]);
+        make(file, ".jxl", "cjxl", (_, output) => [input, output, "--lossless_jpeg=0", "-d", "1", "-e", "7"]);
+        // avifenc writes a separate alpha auxiliary item for transparent images.
+        if (gif) animatedAvif(file);
+        else make(file, ".avif", "avifenc", (_, output) =>
+          ["-j", "4", "-s", "8", "-q", "70", "--qalpha", "100", input, output]);
+        if (!webp) make(file, ".webp", "ffmpeg", (input, output) => [
+          "-hide_banner", "-loglevel", "error", "-y", "-i", input,
+          "-an", "-c:v", gif ? "libwebp_anim" : "libwebp",
+          ...(gif ? ["-loop", "0", "-q:v", "82"] : ["-quality", "82", "-compression_level", "6"]),
+          "-f", "webp", output,
+        ]);
+      } finally {
+        if (converted) fs.rmSync(converted, { recursive: true, force: true });
+      }
     }
   }
 }

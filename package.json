@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/images.mjs && zola build && node scripts/wordjoin.cjs && node scripts/picture.mjs && node scripts/subfont.mjs",
+    "build": "node scripts/memos.mjs && node scripts/images.mjs && zola build && node scripts/wordjoin.cjs && node scripts/picture.mjs && node scripts/subfont.mjs",
     "subfont": "node scripts/subfont.mjs",
     "emoji": "node scripts/emoji.mjs"
   },

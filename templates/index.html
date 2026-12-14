@@ -5,15 +5,11 @@
 {% endblock %}
 {% block content %}
 <div id="memos"></div>
-{% set memos_pool = load_data(url="https://memos.iccci.cc.cd/api/memos?pageSize=100&filter=tag%20in%20%5B%22%E5%9B%BE%22%5D", format="json") %}
-{% if memos_pool.memos %}
+{% set memos_pool = load_data(path="static/memos.json", format="json") %}
+{% if memos_pool %}
 <template id="memos-pool">
-{% for memo in memos_pool.memos %}
-{% for attachment in memo.attachments %}
-{% if attachment.type | truncate(length=6, end="") == "image/" %}
-<a href="https://memos.iccci.cc.cd/{{ memo.name }}" target="_blank"><img src="https://memos.iccci.cc.cd/file/{{ attachment.name }}/{{ attachment.filename }}" alt="" loading="lazy"></a>
-{% endif %}
-{% endfor %}
+{% for item in memos_pool %}
+<a href="https://memos.iccci.cc.cd/{{ item.memo }}" target="_blank"><img src="{{ item.image }}" alt="" loading="lazy"></a>
 {% endfor %}
 </template>
 {% endif %}
