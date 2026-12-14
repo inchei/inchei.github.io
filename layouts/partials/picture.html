@@ -1,12 +1,38 @@
 {{- $src := .src -}}
+{{- $svg := eq (strings.ToLower (path.Ext $src)) ".svg" -}}
 {{- $base := strings.TrimSuffix (path.Ext $src) $src -}}
 {{- $width := .width | default 0 -}}
 {{- $height := 0 -}}
-{{- $config := images.Config (printf "/static%s" $src) -}}
-{{- if gt $width 0 -}}
-  {{- $height = int (math.Round (div (float (mul $width $config.Height)) $config.Width)) -}}
+{{- if $svg -}}
+  {{- $root := index (strings.FindRE `<svg\b[^>]*>` (readFile (printf "static%s" $src)) 1) 0 -}}
+  {{- $sizeWidth := strings.FindRESubmatch `\bwidth="([\d.]+)(?:px)?"` $root 1 -}}
+  {{- $sizeHeight := strings.FindRESubmatch `\bheight="([\d.]+)(?:px)?"` $root 1 -}}
+  {{- $naturalWidth := 0.0 -}}
+  {{- $naturalHeight := 0.0 -}}
+  {{- if and $sizeWidth $sizeHeight -}}
+    {{- $naturalWidth = float (index (index $sizeWidth 0) 1) -}}
+    {{- $naturalHeight = float (index (index $sizeHeight 0) 1) -}}
+  {{- else -}}
+    {{- with strings.FindRESubmatch `\bviewBox="\s*[-+\d.]+[\s,]+[-+\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"` $root 1 -}}
+      {{- $naturalWidth = float (index (index . 0) 1) -}}
+      {{- $naturalHeight = float (index (index . 0) 2) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (gt $naturalWidth 0) (gt $naturalHeight 0) -}}
+    {{- if gt $width 0 -}}
+      {{- $height = int (math.Round (div (mul (float $width) $naturalHeight) $naturalWidth)) -}}
+    {{- else -}}
+      {{- $width = int (math.Round $naturalWidth) -}}
+      {{- $height = int (math.Round $naturalHeight) -}}
+    {{- end -}}
+  {{- end -}}
 {{- else -}}
-  {{- $width = $config.Width -}}
-  {{- $height = $config.Height -}}
+  {{- $config := images.Config (printf "/static%s" $src) -}}
+  {{- if gt $width 0 -}}
+    {{- $height = int (math.Round (div (float (mul $width $config.Height)) $config.Width)) -}}
+  {{- else -}}
+    {{- $width = $config.Width -}}
+    {{- $height = $config.Height -}}
+  {{- end -}}
 {{- end -}}
-<picture><source srcset="{{ $base }}.jxl" type="image/jxl"><source srcset="{{ $base }}.avif" type="image/avif">{{ if ne (path.Ext $src) ".webp" }}<source srcset="{{ $base }}.webp" type="image/webp">{{ end }}<img src="{{ $src | safeURL }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ .loading | default "lazy" }}"></picture>
+{{- if not $svg -}}<picture><source srcset="{{ $base }}.jxl" type="image/jxl"><source srcset="{{ $base }}.avif" type="image/avif">{{ if ne (path.Ext $src) ".webp" }}<source srcset="{{ $base }}.webp" type="image/webp">{{ end }}{{- end -}}<img src="{{ $src | safeURL }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ .loading | default "lazy" }}">{{- if not $svg -}}</picture>{{- end -}}

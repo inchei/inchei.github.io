@@ -5,7 +5,7 @@
 <link href="{{ site.BaseURL }}"/>
 <link rel="self" href="{{ "atom.xml" | absURL }}"/>
 <author><name>{{ site.Params.author }}</name></author>
-{{- $pages := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $pages := (where (where site.RegularPages "Section" "blog") "Params.extra.draft" "ne" true).ByDate.Reverse -}}
 {{- with index $pages 0 }}<updated>{{ (time.AsTime (default .Date .Params.updated)).Format "2006-01-02T15:04:05Z07:00" }}</updated>{{ end }}
 {{- range $pages }}
 <entry>
