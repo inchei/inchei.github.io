@@ -2,7 +2,7 @@
 title = "單倉庫設置 hexo 和 Jekyll 在 gh-pages 子頁面下"
 date = 2018-07-01
 updated = 2018-07-01
-aliases = ["blog/2018/07/01/hexo-jekyll-ghpages/"]
+aliases = ["/blog/2018/07/01/hexo-jekyll-ghpages/"]
 [extra]
 cover = "images/hexo-jekyll-ghpages/cover.png"
 +++

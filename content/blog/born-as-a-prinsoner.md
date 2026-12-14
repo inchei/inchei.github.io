@@ -2,7 +2,7 @@
 title = "生而為囚"
 date = 2020-08-01
 updated = 2020-08-01
-aliases = ["blog/2020/08/01/born-as-a-prinsoner/"]
+aliases = ["/blog/2020/08/01/born-as-a-prinsoner/"]
 [extra]
 subtitle = "古拉格群島"
 +++

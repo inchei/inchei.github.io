@@ -2,7 +2,7 @@
 title = "當我點了一份土豆燉牛肉"
 date = 2021-12-18
 updated = 2021-12-18
-aliases = ["blog/2021/12/18/when-I-ordered-beef-and-potato-stewed/"]
+aliases = ["/blog/2021/12/18/when-I-ordered-beef-and-potato-stewed/"]
 +++
 
 > 對[作文比賽](http://www.kepukehuan.com/)的第二種想法。因為是寫著來放鬆的，沒有投這一篇。不知道選這篇的話會不會得省一呢？

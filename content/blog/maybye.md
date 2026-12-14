@@ -2,7 +2,7 @@
 title = "再見嗎"
 date = 2023-06-02
 updated = 2023-06-02
-aliases = ["blog/2023/06/02/maybye/"]
+aliases = ["/blog/2023/06/02/maybye/"]
 +++
 
 關於這裏的過去和未來——

@@ -2,7 +2,7 @@
 title = "爬蟲試水：自動下載《魔法速報》及其他"
 date = 2020-02-23
 updated = 2020-02-23
-aliases = ["blog/2020/02/23/spider-for-magireco-repo/"]
+aliases = ["/blog/2020/02/23/spider-for-magireco-repo/"]
 [extra]
 cover = "images/spider-for-magireco-repo/cover.png"
 +++

@@ -31,10 +31,10 @@ function sha256(...parts) {
 }
 
 function readBaseUrl() {
-  const toml = fs.readFileSync(path.join(repoRoot, "zola.toml"), "utf8");
-  const match = toml.match(/^\s*base_url\s*=\s*"([^"]+)"/m);
+  const toml = fs.readFileSync(path.join(repoRoot, "hugo.toml"), "utf8");
+  const match = toml.match(/^\s*baseURL\s*=\s*"([^"]+)"/m);
   if (!match) {
-    throw new Error("base_url not found in zola.toml");
+    throw new Error("baseURL not found in hugo.toml");
   }
   return match[1];
 }

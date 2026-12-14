@@ -2,7 +2,7 @@
 title = "三頭犬"
 date = 2018-08-18
 updated = 2018-08-18
-aliases = ["blog/2018/08/18/roco/"]
+aliases = ["/blog/2018/08/18/roco/"]
 [extra]
 cover = "images/roco/cover.gif"
 +++

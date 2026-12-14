@@ -2,7 +2,7 @@
 title = "卓安比"
 date = 2017-11-17
 updated = 2017-11-17
-aliases = ["blog/2017/11/17/zhuangbi/"]
+aliases = ["/blog/2017/11/17/zhuangbi/"]
 +++
 
 ## 一

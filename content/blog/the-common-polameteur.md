@@ -2,7 +2,7 @@
 title = "普通趣政者"
 date = 2021-02-04
 updated = 2021-02-04
-aliases = ["blog/2021/02/04/the-common-polameteur/"]
+aliases = ["/blog/2021/02/04/the-common-polameteur/"]
 +++
 
 > 本文標題來自伍爾夫《普通讀者》，但與其無關。

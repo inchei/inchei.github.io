@@ -2,7 +2,7 @@
 title = "一個想要去死的少年"
 date = 2019-10-06
 updated = 2019-10-06
-aliases = ["blog/2019/10/06/a-boy-who-wanted-to-die/"]
+aliases = ["/blog/2019/10/06/a-boy-who-wanted-to-die/"]
 +++
 
 > 我愛少年氣，非常愛。

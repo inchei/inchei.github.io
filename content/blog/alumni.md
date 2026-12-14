@@ -2,7 +2,7 @@
 title = "同學錄"
 date = 2017-12-03
 updated = 2022-07-07
-aliases = ["blog/2017/12/03/alumni/"]
+aliases = ["/blog/2017/12/03/alumni/"]
 +++
 
 ## 友人L

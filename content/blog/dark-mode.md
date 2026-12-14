@@ -2,7 +2,7 @@
 title = "為 Hexo 靜態博客添加夜間模式"
 date = 2022-07-16
 updated = 2024-05-01
-aliases = ["blog/2022/07/16/dark-mode/"]
+aliases = ["/blog/2022/07/16/dark-mode/"]
 [extra]
 cover = "images/dark-mode/cover.png"
 +++

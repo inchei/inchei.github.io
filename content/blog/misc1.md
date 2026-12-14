@@ -2,7 +2,7 @@
 title = "小雜感"
 date = 2020-06-13
 updated = 2020-06-13
-aliases = ["blog/2020/06/13/misc1/"]
+aliases = ["/blog/2020/06/13/misc1/"]
 +++
 
 ## 一

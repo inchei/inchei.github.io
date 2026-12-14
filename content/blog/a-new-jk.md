@@ -2,7 +2,7 @@
 title = "於是又一個所謂 JK 誕生了"
 date = 2019-06-20
 updated = 2019-06-20
-aliases = ["blog/2019/06/20/a-new-jk/"]
+aliases = ["/blog/2019/06/20/a-new-jk/"]
 [extra]
 cover = "images/a-new-jk/cover.jpg"
 +++

@@ -1,0 +1,67 @@
+baseURL = "https://iccci.cc.cd/"
+title = "牙子集"
+disableKinds = ["taxonomy", "term", "section"]
+
+[languages.zh]
+locale = "zh-Hant"
+
+[permalinks]
+  [permalinks.page]
+    blog = "/blog/:contentbasename/"
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.parser.attribute]
+block = true
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.goldmark.extensions.typographer]
+disable = true
+
+[params]
+description = "心智發育遲滯文本"
+author = "ici"
+
+[[params.links]]
+name = "釘子"
+url = "https://dimchen.com"
+description = "很久沒有動靜的北郵大佬"
+[[params.links]]
+name = "Ttsuxx"
+url = "https://ttsuxx.cc"
+description = "大我一屆的班友"
+[[params.links]]
+name = "Lain is writing"
+url = "https://lain.today"
+description = "班友有關幻想的一切"
+[[params.links]]
+name = "北河天文台"
+url = "https://pediastrum.com"
+description = "班友"
+[[params.links]]
+name = "洛雪のCat"
+url = "https://blog.sayhi.moe/"
+description = "写一点自己的东西！"
+[[params.links]]
+name = "雲霞"
+url = "https://kumokasumi.lofter.com/"
+description = "车万人，萌百行政員"
+[[params.links]]
+name = "中国吹學院"
+url = "https://hibikilogy.github.io"
+description = "京吹學報"
+
+[outputs]
+home = ["HTML", "RSS"]
+
+[mediaTypes."application/atom+xml"]
+suffixes = ["xml"]
+
+[outputFormats.RSS]
+baseName = "atom"
+mediaType = "application/atom+xml"
+isPlainText = true
+

@@ -2,7 +2,7 @@
 title = "《京吹學報》"
 date = 2020-03-10
 updated = 2020-03-10
-aliases = ["blog/2020/03/10/Hibikilogy-Magazine/"]
+aliases = ["/blog/2020/03/10/Hibikilogy-Magazine/"]
 [extra]
 cover = "images/Hibikilogy-Magazine/cover.png"
 +++

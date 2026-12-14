@@ -2,7 +2,7 @@
 title = "我曾經如此，我將要這般"
 date = 2022-12-14
 updated = 2022-12-14
-aliases = ["blog/2022/12/14/used-to-and-were-going-to/"]
+aliases = ["/blog/2022/12/14/used-to-and-were-going-to/"]
 [extra]
 cover = "images/used-to-and-were-going-to/cover.jpg"
 +++

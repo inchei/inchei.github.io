@@ -2,7 +2,7 @@
 title = "返鄉者"
 date = 2021-01-23
 updated = 2021-01-23
-aliases = ["blog/2021/01/23/returnee/"]
+aliases = ["/blog/2021/01/23/returnee/"]
 [extra]
 cover = "images/returnee/cover.jpg"
 +++

@@ -2,7 +2,7 @@
 title = "小子如何玩遊戲"
 date = 2023-01-29
 updated = 2023-01-29
-aliases = ["blog/2023/01/29/how-the-poor-play-games/"]
+aliases = ["/blog/2023/01/29/how-the-poor-play-games/"]
 
 [extra]
 cover = "images/how-the-poor-play-games/cover.png"

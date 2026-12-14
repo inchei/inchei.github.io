@@ -13,10 +13,9 @@ if (skipMemos && !fs.existsSync("static/memos.json")) {
 
 const steps = [
   ...(!skipMemos ? [["node", ["scripts/memos.mjs"]]] : []),
-  ["node", ["scripts/images.mjs"]],
-  ["zola", ["build"]],
+  ["bash", ["scripts/images.sh"]],
+  ["hugo", ["--noBuildLock"]],
   ["node", ["scripts/wordjoin.cjs"]],
-  ["node", ["scripts/picture.mjs"]],
   ["node", ["scripts/subfont.mjs"]],
 ];
 

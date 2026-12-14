@@ -2,7 +2,7 @@
 title = "改成了火狐瀏覽器"
 date = 2020-03-20
 updated = 2020-03-20
-aliases = ["blog/2020/03/20/move-to-firefox/"]
+aliases = ["/blog/2020/03/20/move-to-firefox/"]
 [extra]
 cover = "images/move-to-firefox/cover.png"
 +++

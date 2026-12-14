@@ -2,7 +2,7 @@
 title = "怒斥，怒斥光明的消逝"
 date = 2021-11-06
 updated = 2021-11-06
-aliases = ["blog/2021/11/06/rage-against-the-dying-of-the-light/"]
+aliases = ["/blog/2021/11/06/rage-against-the-dying-of-the-light/"]
 [extra]
 cover = "images/rage-against-the-dying-of-the-light/cover.jpg"
 +++

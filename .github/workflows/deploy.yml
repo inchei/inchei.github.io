@@ -1,4 +1,4 @@
-name: Deploy Zola site to GitHub Pages
+name: Deploy Hugo site to GitHub Pages
 
 on:
   push:
@@ -40,12 +40,12 @@ jobs:
       - name: Install image encoders
         run: sudo apt-get update && sudo apt-get install -y libjxl-tools libavif-bin ffmpeg
 
-      - name: Install Zola 0.23.6
+      - name: Install Hugo 0.172.2
         run: |
-          curl -sSL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz -o /tmp/zola.tar.gz
-          tar xzf /tmp/zola.tar.gz -C /tmp
-          sudo mv /tmp/zola /usr/local/bin/zola
-          zola --version
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
+          tar xzf /tmp/hugo.tar.gz -C /tmp hugo
+          sudo mv /tmp/hugo /usr/local/bin/hugo
+          hugo version
 
       - name: Build
         working-directory: .

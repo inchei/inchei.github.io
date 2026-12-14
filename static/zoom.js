@@ -1,37 +1,4 @@
 (() => {
-  const figurify = (image) => {
-    if (image.classList.contains("cover")) {
-      return;
-    }
-
-    const media = image.closest("picture") || image;
-    const parent = media.parentElement;
-    if (!parent || !parent.parentElement || parent.tagName === "FIGURE") {
-      return;
-    }
-
-    const figure = document.createElement("figure");
-    const text = image.alt;
-    if (text) {
-      const caption = document.createElement("figcaption");
-      caption.textContent = text;
-      figure.append(caption);
-    }
-
-    if (parent.tagName === "P" && parent.textContent.trim() !== "") {
-      parent.before(figure);
-    } else if (parent.tagName === "P") {
-      parent.replaceWith(figure);
-    } else {
-      media.replaceWith(figure);
-    }
-    figure.prepend(media);
-
-    if (parent.tagName === "P" && parent.parentElement && parent.textContent.trim() === "") {
-      parent.remove();
-    }
-  };
-
   let overlay = null;
 
   const close = () => {
@@ -62,7 +29,6 @@
   });
 
   for (const image of document.querySelectorAll("article img")) {
-    figurify(image);
     image.addEventListener("click", () => open(image));
   }
 })();

@@ -1,0 +1,19 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" | safeHTML -}}
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>{{ site.Title }}</title>
+<id>{{ site.BaseURL }}</id>
+<link href="{{ site.BaseURL }}"/>
+<link rel="self" href="{{ "atom.xml" | absURL }}"/>
+<author><name>{{ site.Params.author }}</name></author>
+{{- $pages := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- with index $pages 0 }}<updated>{{ (time.AsTime (default .Date .Params.updated)).Format "2006-01-02T15:04:05Z07:00" }}</updated>{{ end }}
+{{- range $pages }}
+<entry>
+<title>{{ .Title }}</title>
+<id>{{ .Permalink }}</id>
+<link href="{{ .Permalink }}"/>
+<published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</published>
+<updated>{{ (time.AsTime (default .Date .Params.updated)).Format "2006-01-02T15:04:05Z07:00" }}</updated>
+<content type="html">{{ printf "%s" .Content }}</content>
+</entry>{{ end }}
+</feed>

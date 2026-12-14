@@ -2,7 +2,7 @@
 title = "再見動畫片"
 date = 2019-10-03
 updated = 2019-10-03
-aliases = ["blog/2019/10/03/goodbye-otakism/"]
+aliases = ["/blog/2019/10/03/goodbye-otakism/"]
 [extra]
 cover = "images/goodbye-otakism/cover.jpg"
 +++

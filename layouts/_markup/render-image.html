@@ -1,0 +1,6 @@
+{{- $src := .Destination -}}
+{{- $width := 0 -}}
+{{- with .Attributes.width -}}{{- $width = int . -}}{{- end -}}
+{{- if .IsBlock -}}<figure>{{- end -}}
+{{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width) -}}
+{{- if .IsBlock -}}<figcaption>{{ .PlainText }}</figcaption></figure>{{- end -}}

@@ -2,7 +2,7 @@
 title = "長安行"
 date = 2017-12-23
 updated = 2017-12-23
-aliases = ["blog/2017/12/23/Changan/"]
+aliases = ["/blog/2017/12/23/Changan/"]
 [extra]
 cover = "images/Changan/cover.jpg"
 +++

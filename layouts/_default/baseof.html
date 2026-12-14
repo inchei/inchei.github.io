@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<title>{{ if .IsHome }}牙子集{{ else }}{{ .Title }} - 牙子集{{ end }}</title>
+<meta name="description" content="{{ if .IsHome }}{{ site.Params.description }}{{ else }}{{ .Description | default site.Params.description }}{{ end }}">
+<meta http-equiv="onion-location" content="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ strings.TrimSuffix "/" .RelPermalink }}">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="RSS">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
+<noscript><style>.noscript { display: none; }</style></noscript>
+</head>
+<body>
+<header{{ if .Params.extra.cover }} class="has-cover"{{ end }}>
+{{ block "header" . }}{{ end }}
+</header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer>
+{{ if .IsHome }}<details><summary>別的博客</summary><ul>{{ range site.Params.links }}<li><a href="{{ .url }}" target="_blank">{{ .name }}</a> — {{ .description }}</li>{{ end }}</ul></details>{{ end }}
+<details><summary>可用地址</summary><ul>
+{{ $path := strings.TrimSuffix "/" .RelPermalink }}
+<li>GitHub Pages：<a href="https://inchei.github.io{{ $path }}" target="_blank">inchei.github.io{{ $path }}</a></li>
+<li><a href="https://yggdrasil-network.github.io" target="_blank">Yggdrasil</a>：<a href="http://[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ $path }}" target="_blank">[201:5c8d:5a3e:2306:6a2e:5e84:7c13:aec8]{{ $path }}</a></li>
+<li><a href="https://i2pd.website" target="_blank">i2p</a>：<a href="http://yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ $path }}">yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ $path }}</a> / <a href="http://iccci.i2p{{ $path }}">iccci.i2p{{ $path }}</a></li>
+<li><a href="https://www.torproject.org" target="_blank">Tor</a>：<a href="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ $path }}" target="_blank">3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ $path }}</a></li>
+</ul></details>
+<p class="copyright">&copy; {{ site.Params.author }} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a> · <a href="/atom.xml">RSS</a><label class="switch noscript"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
+</footer>
+{{ block "scripts" . }}{{ end }}
+<script defer src="/theme.js"></script>
+</body></html>
