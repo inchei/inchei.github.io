@@ -49,7 +49,7 @@ body {
   max-width: 42rem;
   background: var(--background);
   color: var(--foreground);
-  font-family: "Kiwi Maru", sans-serif;
+  font-family: "Kiwi Maru", "Noto Color Emoji", sans-serif;
   line-height: 1.7;
   overflow-wrap: break-word;
   overflow-x: hidden;

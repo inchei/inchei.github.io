@@ -1,0 +1,8 @@
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("fonts/emoji.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1F1F0, U+1F1F7;
+}

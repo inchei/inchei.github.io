@@ -17,7 +17,7 @@ const OPTIONS_KEY = `formats=woff2;fallbacks=no;display=swap;text=${runtimeText}
 
 const cacheDir = path.join(repoRoot, "static", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
-const cacheStyle = path.join(cacheDir, "style.css");
+const sharedCss = ["style.css"];
 
 function sha256(...parts) {
   const hash = crypto.createHash("sha256");
@@ -74,7 +74,10 @@ function inputHash() {
 }
 
 function pageHash(baseHash, html) {
-  return sha256(baseHash, html.replace(/<link rel="stylesheet" href="\/subfont\/[^"]*">/g, ""));
+  return sha256(
+    baseHash,
+    html.replace(/<link rel="stylesheet" href="\/subfont\/[^"]*">/g, ""),
+  );
 }
 
 function readManifest() {
@@ -136,8 +139,10 @@ const cached = [];
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "subfont-"));
 const pristine = path.join(tempRoot, "pristine");
 fs.cpSync(root, pristine, { recursive: true });
+fs.rmSync(path.join(pristine, "subfont"), { recursive: true, force: true });
 fs.mkdirSync(cacheDir, { recursive: true });
 const subfontOut = path.join(root, "subfont");
+fs.rmSync(subfontOut, { recursive: true, force: true });
 fs.mkdirSync(subfontOut, { recursive: true });
 
 for (const page of pagePaths) {
@@ -145,7 +150,11 @@ for (const page of pagePaths) {
   const html = fs.readFileSync(full, "utf8");
   const hash = pageHash(baseHash, html);
   const old = oldManifest.pages?.[page];
-  if (old?.hash === hash && fs.existsSync(path.join(cacheDir, old.css))) {
+  if (
+    old?.hash === hash &&
+    /^fonts-[a-f0-9]+\.css$/.test(old.css) &&
+    fs.existsSync(path.join(cacheDir, old.css))
+  ) {
     newPages[page] = old;
     cached.push(page);
     fs.copyFileSync(path.join(cacheDir, old.css), path.join(subfontOut, old.css));
@@ -166,7 +175,7 @@ for (const page of pagePaths) {
 
 let next = 0;
 let done = 0;
-let styleMerged = false;
+const rewrittenCss = new Set();
 let failed = false;
 
 async function worker() {
@@ -181,20 +190,30 @@ async function worker() {
       fs.copyFileSync(path.join(workDir, page), path.join(root, page));
 
       const pageSubfont = path.join(workDir, "subfont");
-      let cssName = null;
-      if (fs.existsSync(pageSubfont)) {
+      const pageHtml = fs.readFileSync(path.join(root, page), "utf8");
+      const match = pageHtml.match(
+        /href="\/subfont\/(fonts-[a-f0-9]+\.css)"/,
+      );
+      const cssName = match?.[1] ?? null;
+      if (cssName && fs.existsSync(pageSubfont)) {
+        const source = path.join(pageSubfont, cssName);
+        if (fs.existsSync(source)) {
+          const css = fs
+            .readFileSync(source, "utf8")
+            .replace(/;?unicode-range:[^}]*/g, "");
+          fs.writeFileSync(path.join(subfontOut, cssName), css);
+          fs.writeFileSync(path.join(cacheDir, cssName), css);
+        }
         for (const file of fs.readdirSync(pageSubfont)) {
-          const source = path.join(pageSubfont, file);
-          if (/^fonts-[a-f0-9]+\.css$/.test(file)) {
-            const css = fs
-              .readFileSync(source, "utf8")
-              .replace(/;?unicode-range:[^}]*/g, "");
-            fs.writeFileSync(path.join(subfontOut, file), css);
-            fs.writeFileSync(path.join(cacheDir, file), css);
-            cssName = file;
-          } else if (/\.woff2?$/.test(file)) {
-            fs.copyFileSync(source, path.join(subfontOut, file));
-            fs.copyFileSync(source, path.join(cacheDir, file));
+          if (/\.woff2?$/.test(file)) {
+            fs.copyFileSync(
+              path.join(pageSubfont, file),
+              path.join(subfontOut, file),
+            );
+            fs.copyFileSync(
+              path.join(pageSubfont, file),
+              path.join(cacheDir, file),
+            );
           }
         }
       }
@@ -203,11 +222,22 @@ async function worker() {
         newPages[page] = { hash, css: cssName };
       }
 
-      if (!styleMerged && cssName) {
-        const rewritten = fs.readFileSync(path.join(workDir, "style.css"));
-        fs.writeFileSync(path.join(root, "style.css"), rewritten);
-        fs.writeFileSync(cacheStyle, rewritten);
-        styleMerged = true;
+      for (const file of fs.readdirSync(workDir)) {
+        if (!file.endsWith(".css")) {
+          continue;
+        }
+        const source = path.join(workDir, file);
+        const original = path.join(pristine, file);
+        if (!fs.existsSync(original)) {
+          continue;
+        }
+        const contents = fs.readFileSync(source);
+        if (contents.equals(fs.readFileSync(original))) {
+          continue;
+        }
+        fs.writeFileSync(path.join(root, file), contents);
+        fs.writeFileSync(path.join(cacheDir, file), contents);
+        rewrittenCss.add(file);
       }
 
       done += 1;
@@ -230,8 +260,11 @@ try {
     Array.from({ length: Math.min(concurrency, todo.length) }, worker),
   );
 
-  if (!styleMerged && fs.existsSync(cacheStyle)) {
-    fs.copyFileSync(cacheStyle, path.join(root, "style.css"));
+  for (const file of sharedCss) {
+    const cached = path.join(cacheDir, file);
+    if (!rewrittenCss.has(file) && fs.existsSync(cached)) {
+      fs.copyFileSync(cached, path.join(root, file));
+    }
   }
 
   const keep = new Set(Object.values(newPages).map((entry) => entry.css));
