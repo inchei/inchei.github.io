@@ -3,7 +3,7 @@ title = "無理的失望，但我也愛這個世界"
 date = 2026-01-04
 updated = 2026-01-04
 [extra]
-cover = "https://p.sda1.dev/35/11f772784a005e807f2650e1398ac390/05b9813b4fcede73c1d57709979dd1.jpeg"
+cover = "images/zato/cover.jpg"
 subtitle = "Z.A.T.O."
 +++
 

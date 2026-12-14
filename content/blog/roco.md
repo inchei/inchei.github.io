@@ -4,7 +4,7 @@ date = 2018-08-18
 updated = 2018-08-18
 aliases = ["blog/2018/08/18/roco/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/YQ6RaBn8g13HNdK.gif"
+cover = "images/roco/cover.gif"
 +++
 
 > 致一去不復返的、荒廢於洛克王國的小學四年級。

@@ -2,136 +2,136 @@
   "version": 1,
   "pages": {
     "blog/a-boy-who-wanted-to-die/index.html": {
-      "hash": "4a2c8d25fc317dac5b11001555a2492818f8af247c80fb790cf910d435965a0c",
+      "hash": "7859c776a44f96785221de086f200b8fb4cb068bd2b70258542009833b6f08d7",
       "css": "fonts-ccf6ccb6b3.css"
     },
-    "blog/a-new-jk/index.html": {
-      "hash": "b871c7f2df6e4a672cc3577d0c43e063c8ee868b55294b6b649909ae11c28a59",
-      "css": "fonts-3a954aadc8.css"
-    },
     "blog/alumni/index.html": {
-      "hash": "93bdfde1419c2c74aa411c6933656a19efd64a140c08ca493f1c133a93c19026",
+      "hash": "046e72d244281e942fee50969849f8958ce8464e1ea057d7b7a57a23bdf7dc56",
       "css": "fonts-73fdd5b91a.css"
     },
     "blog/an-extraction/index.html": {
-      "hash": "7f14919e60e3c2bb1cc34a87070e9d40eb39d4fd77a28a25c2bfbd328e960797",
+      "hash": "21565902b1f60de305bbcd72bbf65f7aacafdd68ee0acb52c06177cd787a3d1e",
       "css": "fonts-b36ae4c52d.css"
     },
     "blog/babironmade/index.html": {
-      "hash": "e42b936e6e0c12e3c124490c955321fccd3155a25fe3534029e6da0fe76fdb26",
+      "hash": "4dad4ca17813dc74513e69eab5b13e9d9114d48fe68417bcbb06a4b8ebe5f488",
       "css": "fonts-ddb85a0a54.css"
     },
     "blog/born-as-a-prinsoner/index.html": {
-      "hash": "42a895d11614114c9330e3138d1756984a666276690f4b0b15ef616d850fbf58",
+      "hash": "2be49615d19324979b696ed404acc0575d98d3f07506dfefece6058d1a8db9df",
       "css": "fonts-bcf43e59f4.css"
     },
     "blog/bottle2water/index.html": {
-      "hash": "d7d12a6534d6ba0807c26f2b2645fc74159abe1cf60a0d264348aa3888e0130e",
+      "hash": "7b13cd6ccd61c34a3d50a15f21dbd1e0f43b50cbd4b3fe49cc3c23919189444f",
       "css": "fonts-d31cb66bf5.css"
     },
-    "blog/changan/index.html": {
-      "hash": "c2e790316f3b4c8d2cff0c7ed094d094edcab2639f9d325958806477cea49ca8",
-      "css": "fonts-740b6f44f8.css"
-    },
-    "blog/dark-mode/index.html": {
-      "hash": "a620ae950daf16595ce711fbc72fff1d0352cae9fb4ab4ed669c8eed7dc27e58",
-      "css": "fonts-ca6ecff6f3.css"
-    },
     "blog/finish-2020/index.html": {
-      "hash": "6df7dd80ed5decf431e0684f600dcf7177fc9d8ab06d219ea7a0259291391b1e",
+      "hash": "5bccb5c793a5ae10c138833fcedbc2007ef8ad43559cef5b66a739d35c53b420",
       "css": "fonts-ac23f4854a.css"
     },
-    "blog/flowers/index.html": {
-      "hash": "0350f8f5338beea01818eabe5e8456337dfb433a55789f182673efb88c7c9111",
-      "css": "fonts-40d4e5aedf.css"
-    },
-    "blog/goodbye-otakism/index.html": {
-      "hash": "485a1725af4373218157e467053cf35fcf4e3b3bf561225bc5831c6f40ceab49",
-      "css": "fonts-f50651b010.css"
-    },
     "blog/hello-2020/index.html": {
-      "hash": "8ad8146e94a878f55ae6102efb185f37d75a6a2c55e5338a4875f55d52ab34c6",
+      "hash": "4b38821556c160566c6a00a41a668210aeb399714ab7588974927d0dbc38d64a",
       "css": "fonts-c8122fa6ed.css"
     },
-    "blog/hexo-jekyll-ghpages/index.html": {
-      "hash": "d13afcb2d7d74f218545bbcfe6e635137aa5d1b7b262399a1aaf2444fbe4498b",
-      "css": "fonts-2306c405ac.css"
-    },
-    "blog/hibikilogy-magazine/index.html": {
-      "hash": "2f80f5a09ac1089f33a7f47350d8cb8ed21bb065e7207718dc899e86a69c5bd3",
-      "css": "fonts-bf627a4a4a.css"
-    },
-    "blog/how-the-poor-play-games/index.html": {
-      "hash": "065d0bf6ed94512d61241139153735990641eb3ad59165d6918637e78ac004b6",
-      "css": "fonts-ca8e693c12.css"
-    },
     "blog/maybye/index.html": {
-      "hash": "92c8fffb464ac533fdabff3d68979224e6df6638dd564997d794782b090bce39",
+      "hash": "03b62f50d35277268cd357c500c997534e9ece484c994095a286cb41be033e62",
       "css": "fonts-19ffd8bc89.css"
     },
     "blog/misc1/index.html": {
-      "hash": "6afa01c35a21542a40789a4102050353efa813c0bc9d8ace4faac1adf0493af5",
+      "hash": "98ea0823255262362685cb730a1bd598edc29137fd7229edbe95b65f4e7b247d",
       "css": "fonts-b5cb1757cb.css"
     },
-    "blog/move-to-firefox/index.html": {
-      "hash": "fd3b2754f1ceffa3203c135f665755392e64ce1828470f3208473d4b3803cde5",
-      "css": "fonts-f6fe8372f5.css"
-    },
-    "blog/rage-against-the-dying-of-the-light/index.html": {
-      "hash": "3e8ea6274d458d5a5121510ff12baff5665673f7a6657bcf655e0b316c6044e1",
-      "css": "fonts-b2be57d0c5.css"
-    },
-    "blog/returnee/index.html": {
-      "hash": "1a5b52c3df5cdab52517f223cf2c03bd5cb5fd0e2ece81968577fea7f04720d4",
-      "css": "fonts-f529173eb1.css"
-    },
-    "blog/roco/index.html": {
-      "hash": "0dd863d4d0da0f4131f8c3cdd7053f8174367a264d246f3ec5330081fb1b4122",
-      "css": "fonts-3ad4dd78af.css"
-    },
-    "blog/spider-for-magireco-repo/index.html": {
-      "hash": "8c19960462603549da7fbf626ea8a6a5640d874b8074167b2925f8e6202da0c2",
-      "css": "fonts-681ff429dc.css"
-    },
     "blog/spider-the-second/index.html": {
-      "hash": "9f7518eade085789f65316011eede46c1604f32feb840e801b62ad760ef6c696",
+      "hash": "4ea996380a06148d552d08374a1aae17efce4d1bbd5ddbd7afcc6a08f8bc68a5",
       "css": "fonts-1135b84e83.css"
     },
     "blog/terrible-poems/index.html": {
-      "hash": "8139b4450ffe87949afb7daba37a9510a705f25401996bd5f4ba78fd7eaf56f8",
+      "hash": "1f97670fd877a22341ea688b1909c24e39302df981bbdb14d714fd43635b903c",
       "css": "fonts-d6ce0e5b83.css"
     },
     "blog/the-common-polameteur/index.html": {
-      "hash": "a409250bb9423958fabbac3d18f3fe62431b3141199c42c5d4ae3ac9468eb64b",
+      "hash": "3f1f12e41a1ff0877cccc987aa1c801e7585c89baed917cfb9c8c375d79abaa0",
       "css": "fonts-31dacfbb5e.css"
     },
-    "blog/trans/index.html": {
-      "hash": "5aab9bb14cd5c1c93c772a72610b2228c5ba79e2a3da28d0f4f8ffe70aa8eef4",
-      "css": "fonts-173d9d3655.css"
-    },
-    "blog/used-to-and-were-going-to/index.html": {
-      "hash": "d45486d0b029e4a2135a502fb3a573705922a3789ba9f0f04adde27d57b1d3a8",
-      "css": "fonts-ea7edba29b.css"
-    },
     "blog/when-i-ordered-beef-and-potato-stewed/index.html": {
-      "hash": "4277af74be923e17f8012be6a366559445078b7d20f3cd52ff6bcc33d9d0b0dc",
+      "hash": "644f0594dc17efe960ff9622ce06d230dcfd618f5f9653e065001e6378a19aa5",
       "css": "fonts-16d97a1f16.css"
     },
-    "blog/zato/index.html": {
-      "hash": "623f5ee2a5f6e7b9464c52953d999806084c86ed5685b22f42f968b2eac4df83",
-      "css": "fonts-7ea5b3a6a9.css"
-    },
     "blog/zhuangbi/index.html": {
-      "hash": "b3edc5b5fa2a30c4c8775c2da067f826b478294be0a30d5e77a8340c9b58b52c",
+      "hash": "6c7adbaf7bb4928ab126b5470dbddc69740a2533de3d69274295f5bdcc966c17",
       "css": "fonts-0ea8107a94.css"
     },
     "blog/zou/index.html": {
-      "hash": "5894db00937fded71c595348fceba2d069fffa2e5b7f9ad74eca2dae5692cdbe",
+      "hash": "383dbcf5fac5218c60f4cf2019cfa9c1697ae0748fbbc51242ccbc82bf10942f",
       "css": "fonts-dc9d595d3b.css"
     },
     "index.html": {
-      "hash": "d338fd678084f89d2c5f69fe360a8dadb9d2d0d6881cc8d617ae6fc2739da3dd",
+      "hash": "243c33c2df1d327c49ffe00f4dcb50de8a3c3197e9528b1c2983c90b9ea40df2",
       "css": "fonts-2017c246e7.css"
+    },
+    "blog/a-new-jk/index.html": {
+      "hash": "2a8752da3bfef0a2643119715370c283c311e0cb66808c2f5928c523bb9637b9",
+      "css": "fonts-3a954aadc8.css"
+    },
+    "blog/changan/index.html": {
+      "hash": "bb94d33f52c7010684715b8ae3207873416babd1cb603202d0ff0f1858f20602",
+      "css": "fonts-740b6f44f8.css"
+    },
+    "blog/flowers/index.html": {
+      "hash": "9188a8089678ae68d5dd5688b01938e514ec741ba3b12b55e6c6ede8c76983a5",
+      "css": "fonts-40d4e5aedf.css"
+    },
+    "blog/dark-mode/index.html": {
+      "hash": "f2caad342789fb05c71873734a34fce64b6ffd4d301098bbcc80755e453e0850",
+      "css": "fonts-ca6ecff6f3.css"
+    },
+    "blog/goodbye-otakism/index.html": {
+      "hash": "c789a950022424b05e8efbd98b8f14234b58b9c15f6f59e6c01c7e7a9525eb7c",
+      "css": "fonts-f50651b010.css"
+    },
+    "blog/hibikilogy-magazine/index.html": {
+      "hash": "b5c3567e2e458cd6ba502df835f6ef9ec583b2c0fa4727201a0a160831ad7b97",
+      "css": "fonts-bf627a4a4a.css"
+    },
+    "blog/hexo-jekyll-ghpages/index.html": {
+      "hash": "b4d3beff587d2bb61e070b9f38d34d17e79af345780647a846f67ab2eb95984f",
+      "css": "fonts-2306c405ac.css"
+    },
+    "blog/move-to-firefox/index.html": {
+      "hash": "5a8d0dee37582e62bd99e703113fd20cf9c2deaa594f81db5f02038fd630a813",
+      "css": "fonts-f6fe8372f5.css"
+    },
+    "blog/how-the-poor-play-games/index.html": {
+      "hash": "ec88bbb342c7177d07f312d36357a43cd2f89095674b0798321d4c8bac7a88d8",
+      "css": "fonts-ca8e693c12.css"
+    },
+    "blog/rage-against-the-dying-of-the-light/index.html": {
+      "hash": "f2c33201eac1a2114698e0858d3ba516765d7e9779309924450561a5dcf3d994",
+      "css": "fonts-b2be57d0c5.css"
+    },
+    "blog/returnee/index.html": {
+      "hash": "6fcc11420c00034964d78d9541b10bc2e2b9b97ad7bb38e743217514e7dbb826",
+      "css": "fonts-f529173eb1.css"
+    },
+    "blog/roco/index.html": {
+      "hash": "1bc58977787a86e68758f9fd141ecd1e85a3b28572bfa09b1bdddc0520972c70",
+      "css": "fonts-3ad4dd78af.css"
+    },
+    "blog/spider-for-magireco-repo/index.html": {
+      "hash": "21e18b6d5f0f4e44318f7185e4c1fc72918bff82aea5ec3acf9f47e1e26c1383",
+      "css": "fonts-681ff429dc.css"
+    },
+    "blog/trans/index.html": {
+      "hash": "3ba95de24837ee60cddb5ea3a7eb6ee58572da3d37cc7c73caaf6eb4d2bd07c7",
+      "css": "fonts-173d9d3655.css"
+    },
+    "blog/used-to-and-were-going-to/index.html": {
+      "hash": "dba0df82c8fba6d0a13f45b37ac0405d7559f2c6a7f432443a0944111c3a847a",
+      "css": "fonts-ea7edba29b.css"
+    },
+    "blog/zato/index.html": {
+      "hash": "d67bd99f70b78999cabd1e75ec5040e1f4ccf4142ac457c653909a7ca272c524",
+      "css": "fonts-7ea5b3a6a9.css"
     }
   }
 }

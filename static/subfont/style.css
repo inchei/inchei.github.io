@@ -195,6 +195,10 @@ ul.archive .subtitle {
   opacity: .8;
 }
 
+picture {
+  display: contents;
+}
+
 img,
 video {
   max-width: 100%;

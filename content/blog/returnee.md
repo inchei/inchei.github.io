@@ -4,7 +4,7 @@ date = 2021-01-23
 updated = 2021-01-23
 aliases = ["blog/2021/01/23/returnee/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/BMPYqe6yNurn5bm.jpg"
+cover = "images/returnee/cover.jpg"
 +++
 
 > 這是一篇為參加[作文比賽](http://www.kepukehuan.com/)，寫於十月二十四日的科幻小說。最終得到省一等獎。畢竟是用了點心的，並不太意外，不過還是很開心。為了達成兩千字以內，刪掉了不少電波和玩梗，如今也不太想得起來了；其中的許多細節也許還存在科學性的錯誤，只能說是遺憾了。於此權且記錄。

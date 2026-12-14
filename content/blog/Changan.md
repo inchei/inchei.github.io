@@ -4,7 +4,7 @@ date = 2017-12-23
 updated = 2017-12-23
 aliases = ["blog/2017/12/23/Changan/"]
 [extra]
-cover = "https://i.loli.net/2020/08/30/BTcuLn6OyAQUp8q.jpg"
+cover = "images/Changan/cover.jpg"
 +++
 
 ## 天才

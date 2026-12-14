@@ -4,7 +4,7 @@ date = 2018-07-01
 updated = 2018-07-01
 aliases = ["blog/2018/07/01/hexo-jekyll-ghpages/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/EHGh9MIFW63BoAL.png"
+cover = "images/hexo-jekyll-ghpages/cover.png"
 +++
 
 ## 前言

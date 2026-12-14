@@ -4,7 +4,7 @@ date = 2022-12-14
 updated = 2022-12-14
 aliases = ["blog/2022/12/14/used-to-and-were-going-to/"]
 [extra]
-cover = "https://p.sda1.dev/8/e3d142e22603518f38865870efa52c1c/QQ图片20221214180940.jpg"
+cover = "images/used-to-and-were-going-to/cover.jpg"
 +++
 
 > 又名《上大學是一種怎樣的體驗（2022版）》

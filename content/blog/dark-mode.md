@@ -4,7 +4,7 @@ date = 2022-07-16
 updated = 2024-05-01
 aliases = ["blog/2022/07/16/dark-mode/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/16/vH8waZpL6UjzVuY.png"
+cover = "images/dark-mode/cover.png"
 +++
 
 ## 前言

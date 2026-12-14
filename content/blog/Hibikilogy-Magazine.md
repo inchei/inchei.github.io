@@ -4,7 +4,7 @@ date = 2020-03-10
 updated = 2020-03-10
 aliases = ["blog/2020/03/10/Hibikilogy-Magazine/"]
 [extra]
-cover = "https://i.loli.net/2020/03/18/DMS4XLyuNsYK8c3.png"
+cover = "images/Hibikilogy-Magazine/cover.png"
 +++
 
 僅僅是因為 [S1 吹樓中某位病友一時興起的提議](https://bbs.saraba1st.com/2b/forum.php?mod=viewthread&tid=1336553&page=714#pid46626561)，我在 GitHub 上建了這樣一個項目：[《京吹學報》](https://github.com/hibikilogy/hibikilogy.github.io)，瀏覽地址是：[https://hibikilogy.github.io](https://hibikilogy.github.io)。

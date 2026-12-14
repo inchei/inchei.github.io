@@ -4,7 +4,7 @@ date = 2020-03-20
 updated = 2020-03-20
 aliases = ["blog/2020/03/20/move-to-firefox/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/XWtVRkh9o4egKCF.png"
+cover = "images/move-to-firefox/cover.png"
 +++
 
 一方面出於測試一下 [Selenium](https://selenium.dev/) 以曲線救國式地完成 [NGA](https://bbs.nga.cn/) 爬蟲，另一方面也不能忍受 Edge Insider 在暫時借用的母親的小電腦上學著它肚子裡的 Chrome 瘋狂吃內存，正式從 chromium 換到了 Firefox。

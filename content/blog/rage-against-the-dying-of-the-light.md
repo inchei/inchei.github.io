@@ -4,7 +4,7 @@ date = 2021-11-06
 updated = 2021-11-06
 aliases = ["blog/2021/11/06/rage-against-the-dying-of-the-light/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/K82XVvxTkhIqlAb.jpg"
+cover = "images/rage-against-the-dying-of-the-light/cover.jpg"
 +++
 
 <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=554244318&auto=1&height=66"></iframe>

@@ -2,8 +2,9 @@
 {% block header %}
 <p class="logo"><a href="{{ get_url(path='@/_index.md') | replace(from=config.base_url, to='') }}">{% include "logo.html" %}</a></p>
 {% if page.extra.cover %}
+{% set cover_url = get_url(path=page.extra.cover, trailing_slash=false) | replace(from=config.base_url, to='') %}
 <div class="cover">
-<img class="cover" src="{{ page.extra.cover | safe }}" alt="">
+<img class="cover" src="{{ cover_url }}" alt="" decoding="async">
 </div>
 {% endif %}
 {% endblock %}

@@ -4,7 +4,7 @@ date = 2019-10-03
 updated = 2019-10-03
 aliases = ["blog/2019/10/03/goodbye-otakism/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/NsEJUFq9BCIm5GX.jpg"
+cover = "images/goodbye-otakism/cover.jpg"
 +++
 
 就在三天之前，我終於完成了這個**暫時性退宅**的計劃。比想象中快，卻沒有想象中那麼毅然決然。

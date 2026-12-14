@@ -4,7 +4,7 @@ date = 2020-02-23
 updated = 2020-02-23
 aliases = ["blog/2020/02/23/spider-for-magireco-repo/"]
 [extra]
-cover = "https://s2.loli.net/2022/07/06/9GRiTS8nMBNh7l5.png"
+cover = "images/spider-for-magireco-repo/cover.png"
 +++
 
 網課效率過低，偷偷學起了 Python。從 12 日到現在，Python 多少也學了十天了。首先把[廖雪峰的 Python 教程](https://www.liaoxuefeng.com/wiki/1016959663602400)啃到了 IO 編程一節，然後又在知乎上看了一些爬蟲原理的綜述，接著又讀了 requests 和 BeautifulSoup 的文檔。對於一個總想著實際運用的人來說，其實也挺難熬的：一開始就定下了目標——下載曾經花很長時間在百度貼吧才陸陸續續看完的《魔法☆速報》。
@@ -91,7 +91,7 @@ if __name__=='__main__':
     print('done.')
 ```
 
-![下載下來的卡片 v0.1](https://i.loli.net/2020/02/23/IK3pZ916VtjMnHX.png)
+![下載下來的卡片 v0.1](/images/spider-for-magireco-repo/card-v0.1.png)
 
 總而言之，Python 的確是一個寫爬蟲的絕佳工具——曾經嘗試用 Javascript 來下載，感受尤為明顯。關於爬蟲，計劃還要學習的東西還挺多的：
 

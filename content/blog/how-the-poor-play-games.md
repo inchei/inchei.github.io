@@ -5,7 +5,7 @@ updated = 2023-01-29
 aliases = ["blog/2023/01/29/how-the-poor-play-games/"]
 
 [extra]
-cover = "https://p.sda1.dev/9/8aee80d42c89b795288dbfdb3a9ec190/20230129190958.png"
+cover = "images/how-the-poor-play-games/cover.png"
 subtitle = "記我玩遊戲和被遊戲玩的半年"
 +++
 

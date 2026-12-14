@@ -4,7 +4,8 @@
       return;
     }
 
-    const parent = image.parentElement;
+    const media = image.closest("picture") || image;
+    const parent = media.parentElement;
     if (!parent || !parent.parentElement || parent.tagName === "FIGURE") {
       return;
     }
@@ -22,9 +23,9 @@
     } else if (parent.tagName === "P") {
       parent.replaceWith(figure);
     } else {
-      image.replaceWith(figure);
+      media.replaceWith(figure);
     }
-    figure.prepend(image);
+    figure.prepend(media);
 
     if (parent.tagName === "P" && parent.parentElement && parent.textContent.trim() === "") {
       parent.remove();
