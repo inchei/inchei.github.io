@@ -4,7 +4,7 @@
 <p class="logo" aria-hidden="true">{% include "logo.html" %}</p>
 {% endblock %}
 {% block content %}
-<div id="memos"></div>
+<div class="noscript" id="memos"></div>
 {% set memos_pool = load_data(path="static/memos.json", format="json") %}
 {% if memos_pool %}
 <template id="memos-pool">

@@ -51,10 +51,10 @@
 <p class="copyright">&copy; {{ config.extra.author }} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a>
 ·
 <a href="{{ get_url(path='atom.xml', trailing_slash=false) | replace(from=config.base_url, to='') }}">RSS</a>
-<label class="switch" id="theme-switch"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
+<label class="switch noscript"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
 <noscript>
   <style>
-    #theme-switch { display: none; }
+    .noscript { display: none; }
   </style>
 </noscript>
 </footer>

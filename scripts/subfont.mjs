@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fontRelevantCss, refreshSubsetStylesheet, tracedFontText } from "./font-text.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -13,11 +14,12 @@ const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
 const concurrency = Math.max(1, Number(process.env.SUBFONT_CONCURRENCY ?? 4));
 const runtimeText = "淺";
 
-const OPTIONS_KEY = `formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
+const OPTIONS_KEY = `font-tracer-v3;formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
 
 const cacheDir = path.join(repoRoot, "static", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
 const sharedCss = ["style.css"];
+const stylesheet = fs.readFileSync(path.join(repoRoot, "static", "style.css"), "utf8");
 
 function sha256(...parts) {
   const hash = crypto.createHash("sha256");
@@ -55,7 +57,7 @@ function findPages(directory) {
 }
 
 function inputHash() {
-  const parts = [OPTIONS_KEY, fs.readFileSync(path.join(repoRoot, "static", "style.css"))];
+  const parts = [OPTIONS_KEY, fontRelevantCss(stylesheet)];
   for (const name of ["kiwi-maru.woff2", "seal.woff2", "seal.woff"]) {
     const file = path.join(repoRoot, "static", "fonts", name);
     if (fs.existsSync(file)) {
@@ -74,10 +76,7 @@ function inputHash() {
 }
 
 function pageHash(baseHash, html) {
-  return sha256(
-    baseHash,
-    html.replace(/<link rel="stylesheet" href="\/subfont\/[^"]*">/g, ""),
-  );
+  return sha256(baseHash, JSON.stringify(tracedFontText(html, stylesheet)));
 }
 
 function readManifest() {
@@ -173,9 +172,27 @@ for (const page of pagePaths) {
   }
 }
 
+const stylesheetHash = sha256(stylesheet);
+const rewrittenCss = new Set();
+if (todo.length === 0 && oldManifest.stylesheetHash !== stylesheetHash) {
+  const cachedCss = path.join(cacheDir, "style.css");
+  const refreshed = fs.existsSync(cachedCss)
+    ? refreshSubsetStylesheet(stylesheet, fs.readFileSync(cachedCss, "utf8"))
+    : null;
+  if (refreshed !== null) {
+    fs.writeFileSync(cachedCss, refreshed);
+    fs.writeFileSync(path.join(root, "style.css"), refreshed);
+    rewrittenCss.add("style.css");
+  } else {
+    // Unknown font rewrite: let subfont regenerate the shared stylesheet.
+    const page = cached.shift();
+    todo.push({ page, hash: newPages[page].hash });
+    delete newPages[page];
+  }
+}
+
 let next = 0;
 let done = 0;
-const rewrittenCss = new Set();
 let failed = false;
 
 async function worker() {
@@ -274,7 +291,7 @@ try {
     }
   }
 
-  const manifest = { version: 1, pages: newPages };
+  const manifest = { version: 1, stylesheetHash, pages: newPages };
   const tempManifest = `${cacheManifest}.tmp`;
   fs.writeFileSync(tempManifest, `${JSON.stringify(manifest, null, 2)}\n`);
   fs.renameSync(tempManifest, cacheManifest);
