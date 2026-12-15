@@ -16,6 +16,11 @@
    viewBox="0 0 981.96461 321.60015"
    height="90.762711mm"
    width="277.13223mm">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #ffffff !important; }
+    }
+  </style>
   <defs
      id="defs4242" />
   <sodipodi:namedview

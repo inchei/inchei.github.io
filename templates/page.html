@@ -10,7 +10,7 @@
 {% endblock %}
 {% block content %}
 <article>
-<h1>{{ page.title }}{% if page.extra.subtitle %}<br><span class="subtitle">{{ page.extra.subtitle }}</span>{% endif %}</h1>
+<h1>{{ page.title }}{% if page.extra.subtitle %}<br><div class="subtitle">{{ page.extra.subtitle }}</div>{% endif %}</h1>
 <p><time datetime="{{ page.date }}">{{ page.date }}</time></p>
 {{ page.content | safe }}
 <p><a href="{{ get_url(path='@/_index.md') | replace(from=config.base_url, to='') }}">~</a></p>

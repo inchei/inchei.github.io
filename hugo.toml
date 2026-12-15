@@ -9,6 +9,11 @@ locale = "zh-Hant"
   [permalinks.page]
     blog = "/blog/:contentbasename/"
 
+[markup.highlight]
+style = "modus-operandi"
+noClasses = false
+guessSyntax = true
+
 [markup.goldmark.parser]
 wrapStandAloneImageWithinParagraph = false
 

@@ -7,6 +7,9 @@
 	.st1{fill:#FFC434;}
 	.st2{fill:#60AB60;}
 	.st3{fill:#E15647;}
+	@media (prefers-color-scheme: dark) {
+		.st0{fill:#F2F2F2;}
+	}
 </style>
 <g transform="matrix(.61599686 0 0 .61599686 -34.353153 -45.897664)">
 	<g>

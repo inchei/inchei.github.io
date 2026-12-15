@@ -2,6 +2,21 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg viewBox="-835 -585 1675 960" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 
+  <style>
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6e6e6; }
+      path { fill: #e6e6e6; }
+      [fill="black"] { fill: #e6e6e6; }
+      [fill="white"] { fill: #1b1b1b; }
+      [fill="#404040"] { fill: #a3a3a3; }
+      [stroke="black"] { stroke: #e6e6e6; }
+      [stroke="#404040"] { stroke: #a3a3a3; }
+      /* Keep masks working with their original luminance values. */
+      mask [fill="white"] { fill: #ffffff; }
+      mask [fill="black"] { fill: #000000; }
+    }
+  </style>
+
   <g id="phone">
     <rect x="-833" y="-150" width="166" height="300" rx="20" fill="black" />
     <rect x="-823" y="-135" width="146" height="270" fill="white" />

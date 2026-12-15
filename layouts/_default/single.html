@@ -1,6 +1,6 @@
 {{ define "header" }}<p class="logo"><a href="/">{{ partial "logo.html" . }}</a></p>
 {{ with .Params.extra.cover }}<div class="cover"><img class="cover" src="/{{ strings.TrimPrefix "/" . }}" alt="" decoding="async"></div>{{ end }}{{ end }}
-{{ define "main" }}<article><h1>{{ .Title }}{{ with .Params.extra.subtitle }}<br><span class="subtitle">{{ . }}</span>{{ end }}</h1>
+{{ define "main" }}<article><h1>{{ .Title }}{{ with .Params.extra.subtitle }}<br><div class="subtitle">{{ . }}</div>{{ end }}</h1>
 <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
 {{ .Content }}<p><a href="/">~</a></p></article>{{ end }}
 {{ define "scripts" }}<script defer src="/zoom.js"></script>{{ end }}
