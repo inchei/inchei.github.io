@@ -2,18 +2,21 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
-if (args.some((arg) => arg !== "--skip-memos")) {
-  throw new Error(`Unknown build option: ${args.find((arg) => arg !== "--skip-memos")}`);
+const options = new Set(["--skip-memos", "--skip-webmentions"]);
+const unknown = args.find((arg) => !options.has(arg));
+if (unknown) {
+  throw new Error(`Unknown build option: ${unknown}`);
 }
 
 const skipMemos = args.includes("--skip-memos");
-if (skipMemos && !fs.existsSync("static/memos.json")) {
-  throw new Error("--skip-memos requires an existing static/memos.json");
+const skipWebmentions = args.includes("--skip-webmentions");
+if (skipMemos && !fs.existsSync("data/memos.json")) {
+  throw new Error("--skip-memos requires an existing data/memos.json");
 }
 
 const steps = [
   ...(!skipMemos ? [["node", ["scripts/memos.mjs"]]] : []),
-  ["bash", ["scripts/images.sh"]],
+  ...(!skipWebmentions ? [["node", ["scripts/webmentions.mjs"]]] : []),
   ["hugo", ["--noBuildLock"]],
   ["node", ["scripts/wordjoin.mjs"]],
   ["node", ["scripts/subfont.mjs"]],

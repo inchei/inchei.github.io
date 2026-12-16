@@ -1,6 +1,17 @@
 {{- $src := .Destination -}}
 {{- $width := 0 -}}
 {{- with .Attributes.width -}}{{- $width = int . -}}{{- end -}}
-{{- if .IsBlock -}}<figure>{{- end -}}
-{{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width) -}}
-{{- if .IsBlock -}}<figcaption>{{ .PlainText }}</figcaption></figure>{{- end -}}
+{{- $class := .Attributes.class | default "" -}}
+{{- $id := printf "zoom-%s" ($src | md5) -}}
+{{- if .IsBlock -}}
+<figure>
+    <input type="checkbox" class="zoom-checkbox" id="{{ $id }}"></input>
+    <label for="{{ $id }}">
+{{- end -}}
+    {{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width "class" $class) -}}
+{{- if .IsBlock -}}
+    </label>
+    <label for="{{ $id }}"><div class="zoom-overlay">{{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width "class" $class) -}}</div></label>
+<figcaption>{{ .Text }}</figcaption>
+</figure>
+{{- end -}}

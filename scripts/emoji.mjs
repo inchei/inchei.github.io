@@ -11,6 +11,7 @@ const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
 const assetDir = path.join(repoRoot, "scripts", "emoji");
 const emojiPattern = /\p{Emoji_Presentation}/u;
 const linkPattern = /<link rel="stylesheet" href="\/emoji-[a-f0-9]+\.css">/g;
+const styleLinkPattern = /<link rel="stylesheet" href="\/style(?:\.min)?(?:\.[a-f0-9]+)?\.css">/;
 
 function sha256(...parts) {
   const hash = crypto.createHash("sha256");
@@ -30,7 +31,7 @@ function findPages(directory) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith(".html") &&
-      fs.readFileSync(full, "utf8").includes('rel="stylesheet" href="/style.css"')
+      styleLinkPattern.test(fs.readFileSync(full, "utf8"))
     ) {
       pages.push(path.relative(root, full));
     }
@@ -90,10 +91,7 @@ for (const page of pages) {
       : "";
   const next = html
     .replace(linkPattern, "")
-    .replace(
-      '<link rel="stylesheet" href="/style.css">',
-      `${link}<link rel="stylesheet" href="/style.css">`,
-    );
+    .replace(styleLinkPattern, (styleLink) => `${link}${styleLink}`);
   if (next !== html) {
     fs.writeFileSync(full, next);
     changed += 1;

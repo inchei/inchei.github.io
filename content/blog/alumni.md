@@ -44,9 +44,9 @@ aliases = ["/blog/2017/12/03/alumni/"]
 
 >友人L：社長，妳覺得最容易 cos 的是誰？
 >
-><aside>173 cm</aside>我：私以為是千反田愛琉。一套水手服就夠了，髮型和髮長都非常常見。不過以<mark>我的身高</mark> cos 什麼都不合格。
+>我：私以為是千反田愛琉。一套水手服就夠了，髮型和髮長都非常常見。不過以<mark>我的身高</mark><span class="sidenote" role="note">173 cm</span> cos 什麼都不合格。
 >
-><aside>約摸是她以為「私以為」這個漢語詞彙是我在以日語中 <span lang="ja">わたくし</span> 的漢字作為主語，然後聯想到當年熱門的《你的名字》，心血來潮地用了個 <span lang="ja"><ruby>君<rp></rp><rt>きみ</rt><rp></rp></ruby></span> 來回復。</aside>友人L：那<mark>君</mark>要 cos 什麼呢？
+>友人L：那<mark>君</mark><span class="sidenote" role="note">約摸是她以為「私以為」這個漢語詞彙是我在以日語中 <span lang="ja">わたくし</span> 的漢字作為主語，然後聯想到當年熱門的《你的名字》，心血來潮地用了個 <span lang="ja"><ruby>君<rp></rp><rt>きみ</rt><rp></rp></ruby></span> 來回復。</span>要 cos 什麼呢？
 >
 >我：我不想 cos。
 >
@@ -97,9 +97,8 @@ aliases = ["/blog/2017/12/03/alumni/"]
 
 室友A猶愛少年漫與帥氣的男主角，據說曾經花費整個暑假不捨晝夜地補完了《[海賊王](https://one-piece.com/)》。不知這是否是原因，她毫不拒絕賣肉的春藥之靈，對萌豚飼料敬而遠之，不太 Jump 的番劇也一無所知。本人說過，自己已看過 200 餘部動畫，不分優劣，能看的都看了，陷入了所謂「漫荒」狀態。我於心不忍，不再對她推薦什麼幾原邦彥、新房昭之了。
 
-<aside>這許是我之前固有的偏見之一，實際上這個作品的畫風還是不錯的。</aside>
+由於《彈丸論破》在期初以動畫形式出了[續作](http://www.nbcuni.co.jp/anime/danganronpa3/)的緣故，我與室友A之間往往話不算少。我極力想為「漫荒」的室友A傳播[圓神神教](https://kami.im/)，然而室友A以[嗶哩嗶哩](https://www.bilibili.com/)上「百合」的標籤和畫風等為由拒絕了我。當我還在為無法理解為何其能忍受《[覆面系NOISE](http://fukumenkei-anime.jp/)》的<mark>古老少女漫畫風</mark><span class="sidenote" role="note">這許是我之前固有的偏見之一，實際上這個作品的畫風還是不錯的。</span>卻無法接受蒼樹梅老師的小圓臉而苦惱時，她又舉例說明了《小圓》的點擊量之低，《[食戟之靈](http://shokugekinosoma.com/)》的點擊量之高。
 
-由於《彈丸論破》在期初以動畫形式出了[續作](http://www.nbcuni.co.jp/anime/danganronpa3/)的緣故，我與室友A之間往往話不算少。我極力想為「漫荒」的室友A傳播[圓神神教](https://kami.im/)，然而室友A以[嗶哩嗶哩](https://www.bilibili.com/)上「百合」的標籤和畫風等為由拒絕了我。當我還在為無法理解為何其能忍受《[覆面系NOISE](http://fukumenkei-anime.jp/)》的<mark>古老少女漫畫風</mark>卻無法接受蒼樹梅老師的小圓臉而苦惱時，她又舉例說明了《小圓》的點擊量之低，《[食戟之靈](http://shokugekinosoma.com/)》的點擊量之高。
 
 「B站點擊率說明不了什麼。再說，《小圓》完結3年之後才被購買版權，《食戟之靈》剛播出還在熱點上時就在B站，」我後悔自己這樣說，「B站用户大都是並無什麼鑑賞動畫的精神，看B站這種被笑稱充斥著小學生的網站完全無法評判一部動畫嘛。」
 
