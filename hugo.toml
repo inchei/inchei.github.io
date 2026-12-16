@@ -1,5 +1,6 @@
 baseURL = "https://iccci.cc.cd/"
 title = "牙子集"
+timeZone = "Asia/Shanghai"
 disableKinds = ["taxonomy", "term", "section"]
 
 [languages.zh]
@@ -26,6 +27,12 @@ unsafe = true
 [markup.goldmark.extensions.typographer]
 disable = true
 
+[imaging.webp]
+quality = 82
+
+[imaging.avif]
+quality = 70
+
 [params]
 description = "心智發育遲滯文本"
 author = "ici"
@@ -37,7 +44,7 @@ description = "很久沒有動靜的北郵大佬"
 [[params.links]]
 name = "Ttsuxx"
 url = "https://ttsuxx.cc"
-description = "大我一屆的班友"
+description = "大我一屆的可愛班友"
 [[params.links]]
 name = "Lain is writing"
 url = "https://lain.today"
@@ -45,6 +52,10 @@ description = "班友有關幻想的一切"
 [[params.links]]
 name = "北河天文台"
 url = "https://pediastrum.com"
+description = "白葱天文台"
+[[params.links]]
+name = "Chatseeon的小世界"
+url = "https://csworldlet.top"
 description = "班友"
 [[params.links]]
 name = "洛雪のCat"
@@ -60,12 +71,12 @@ url = "https://hibikilogy.github.io"
 description = "京吹學報"
 
 [outputs]
-home = ["HTML", "RSS"]
+home = ["HTML", "Atom"]
 
 [mediaTypes."application/atom+xml"]
 suffixes = ["xml"]
 
-[outputFormats.RSS]
+[outputFormats.Atom]
 baseName = "atom"
 mediaType = "application/atom+xml"
 isPlainText = true

@@ -7,19 +7,29 @@
 <title>{{ if .IsHome }}牙子集{{ else }}{{ .Title }} - 牙子集{{ end }}</title>
 <meta name="description" content="{{ if .IsHome }}{{ site.Params.description }}{{ else }}{{ .Description | default site.Params.description }}{{ end }}">
 <meta http-equiv="onion-location" content="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ strings.TrimSuffix "/" .RelPermalink }}">
-<link rel="stylesheet" href="/style.css">
+<link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/fzv7c0er1s3x0jpw">
+{{ if .IsPage }}<link rel="webmention" href="https://webmention.io/iccci.cc.cd/webmention" />{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="{{ (resources.Get "style.css" | fingerprint).RelPermalink }}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="RSS">
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
-<noscript><style>.noscript { display: none; }</style></noscript>
+<noscript><style>.noscript { display: none !important; }</style></noscript>
 </head>
-<body>
+<body{{ if .IsPage }} class="h-entry"{{ end }}>
 <header{{ if .Params.extra.cover }} class="has-cover"{{ end }}>
 {{ block "header" . }}{{ end }}
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
 <footer>
-{{ if .IsHome }}<details><summary>別的博客</summary><ul>{{ range site.Params.links }}<li><a href="{{ .url }}" target="_blank">{{ .name }}</a> — {{ .description }}</li>{{ end }}</ul></details>{{ end }}
+{{ if .IsHome }}<details><summary>別的博客</summary><ul>{{ range site.Params.links }}<li><a href="{{ .url }}" target="_blank">{{ .name }}</a> — {{ .description }}</li>{{ end }}</ul></details>
+<details><summary>關於與聯繫方式</summary>
+<blockquote>想要我的個人信息和聯繫方式嗎？那就到網絡上找吧，我全都準備好了。</blockquote>
+</details>
+{{ end }}
 <details><summary>可用地址</summary><ul>
 {{ $path := strings.TrimSuffix "/" .RelPermalink }}
 <li>GitHub Pages：<a href="https://inchei.github.io{{ $path }}" target="_blank">inchei.github.io{{ $path }}</a></li>
@@ -27,8 +37,8 @@
 <li><a href="https://i2pd.website" target="_blank">i2p</a>：<a href="http://yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ $path }}">yl4ci4d7gbbweqkctphmv6wicc4qw3mv6de3ylsrnxvihwvp5atq.b32.i2p{{ $path }}</a> / <a href="http://iccci.i2p{{ $path }}">iccci.i2p{{ $path }}</a></li>
 <li><a href="https://www.torproject.org" target="_blank">Tor</a>：<a href="http://3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ $path }}" target="_blank">3ltuikkbc3hbnum7cesfwybbzbw3nj27v74ugf6ks6jknodce353zcyd.onion{{ $path }}</a></li>
 </ul></details>
-<p class="copyright">&copy; {{ site.Params.author }} <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a> · <a href="/atom.xml">RSS</a><label class="switch noscript"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
+<p class="copyright">&copy; <span class="p-author h-card"><span class="p-name">{{ site.Params.author }}</span></span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0</a> · <a href="/atom.xml">RSS</a><label class="switch noscript"><input type="checkbox" id="theme-toggle"><span></span><em id="theme-label">深色</em></label></p>
 </footer>
 {{ block "scripts" . }}{{ end }}
-<script defer src="/theme.js"></script>
+{{ with resources.Get "theme.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
 </body></html>

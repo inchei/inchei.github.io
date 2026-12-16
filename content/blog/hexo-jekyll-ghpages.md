@@ -8,9 +8,8 @@ cover = "images/hexo-jekyll-ghpages/cover.png"
 +++
 
 ## 前言
-<aside>實際上我害怕 WordPress 是在害怕沒錢支持服務器，等到初中瞭解了本地服務器後立馬試了一番。</aside>
 
-我仔細想了一想，第一次看到獨立博客這東西就是獨立博客中的翹楚 [hexo](https://hexo.io/)。大概在這個時候，我才能升起強烈的興趣，於是折騰起了基於 [gh-pages](https://pages.github.com/) 的靜態博客<del>，甚至因此對於 [WordPress](https://wordpress.org/) 這種動態博客產生了恐懼</del>。在這期間，我懷揣著一個會打字比較快、還會手敲網頁、於是欲將自己的網頁作主頁的小學生的夢想，遇見了一個問題：
+我仔細想了一想，第一次看到獨立博客這東西就是獨立博客中的翹楚 [hexo](https://hexo.io/)。大概在這個時候，我才能升起強烈的興趣，於是折騰起了基於 [gh-pages](https://pages.github.com/) 的靜態博客<del>，甚至因此對於 [WordPress](https://wordpress.org/) 這種動態博客產生了恐懼</del><span class="sidenote" role="note">實際上我害怕 WordPress 是在害怕沒錢支持服務器，等到初中瞭解了本地服務器後立馬試了一番。</span>。在這期間，我懷揣著一個會打字比較快、還會手敲網頁、於是欲將自己的網頁作主頁的小學生的夢想，遇見了一個問題：
 
 [如何在 GitHub Pages 上傳自己寫的網頁作為首頁，Hexo 博客作為其子頁？](https://www.zhihu.com/question/38125993)
 

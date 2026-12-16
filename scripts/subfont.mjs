@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fontRelevantCss, refreshSubsetStylesheet, tracedFontText } from "./font-text.mjs";
+import { fontRelevantCss, minifyCss, refreshSubsetStylesheet, tracedFontText } from "./font-text.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -16,10 +16,11 @@ const runtimeText = "淺";
 
 const OPTIONS_KEY = `font-tracer-v3;formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
 
-const cacheDir = path.join(repoRoot, "static", "subfont");
+const cacheDir = path.join(repoRoot, "cache", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
 const sharedCss = ["style.css"];
-const stylesheet = fs.readFileSync(path.join(repoRoot, "static", "style.css"), "utf8");
+const styleLinkPattern = /<link rel="stylesheet" href="(\/style(?:\.min)?(?:\.[a-f0-9]+)?\.css)">/;
+const stylesheet = fs.readFileSync(path.join(repoRoot, "assets", "style.css"), "utf8");
 
 function sha256(...parts) {
   const hash = crypto.createHash("sha256");
@@ -48,7 +49,7 @@ function findPages(directory) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith(".html") &&
-      fs.readFileSync(full, "utf8").includes('rel="stylesheet" href="/style.css"')
+      styleLinkPattern.test(fs.readFileSync(full, "utf8"))
     ) {
       pages.push(path.relative(root, full));
     }
@@ -129,6 +130,14 @@ if (pagePaths.length === 0) {
   throw new Error(`no pages with a stylesheet found under ${root}`);
 }
 
+const styleHref = fs
+  .readFileSync(path.join(root, pagePaths[0]), "utf8")
+  .match(styleLinkPattern)?.[1];
+if (!styleHref) {
+  throw new Error(`stylesheet link not found in ${pagePaths[0]}`);
+}
+const styleFileName = path.basename(styleHref);
+
 const baseHash = inputHash();
 const oldManifest = readManifest();
 const newPages = {};
@@ -158,14 +167,9 @@ for (const page of pagePaths) {
     cached.push(page);
     fs.copyFileSync(path.join(cacheDir, old.css), path.join(subfontOut, old.css));
     const link = `<link rel="stylesheet" href="/subfont/${old.css}">`;
-    if (!html.includes(link)) {
-      fs.writeFileSync(
-        full,
-        html.replace(
-          '<link rel="stylesheet" href="/style.css">',
-          `${link}<link rel="stylesheet" href="/style.css">`,
-        ),
-      );
+    const styleLink = html.match(styleLinkPattern)?.[0];
+    if (!html.includes(link) && styleLink) {
+      fs.writeFileSync(full, html.replace(styleLink, `${link}${styleLink}`));
     }
   } else {
     todo.push({ page, hash });
@@ -180,8 +184,9 @@ if (todo.length === 0 && oldManifest.stylesheetHash !== stylesheetHash) {
     ? refreshSubsetStylesheet(stylesheet, fs.readFileSync(cachedCss, "utf8"))
     : null;
   if (refreshed !== null) {
-    fs.writeFileSync(cachedCss, refreshed);
-    fs.writeFileSync(path.join(root, "style.css"), refreshed);
+    const css = await minifyCss(refreshed);
+    fs.writeFileSync(cachedCss, css);
+    fs.writeFileSync(path.join(root, styleFileName), css);
     rewrittenCss.add("style.css");
   } else {
     // Unknown font rewrite: let subfont regenerate the shared stylesheet.
@@ -252,9 +257,16 @@ async function worker() {
         if (contents.equals(fs.readFileSync(original))) {
           continue;
         }
-        fs.writeFileSync(path.join(root, file), contents);
-        fs.writeFileSync(path.join(cacheDir, file), contents);
-        rewrittenCss.add(file);
+        const cacheName = /^style(?:\.min)?(?:\.[a-f0-9]+)?\.css$/.test(file)
+          ? "style.css"
+          : file;
+        const output =
+          cacheName === "style.css"
+            ? await minifyCss(contents.toString())
+            : contents;
+        fs.writeFileSync(path.join(root, file), output);
+        fs.writeFileSync(path.join(cacheDir, cacheName), output);
+        rewrittenCss.add(cacheName);
       }
 
       done += 1;
@@ -280,7 +292,7 @@ try {
   for (const file of sharedCss) {
     const cached = path.join(cacheDir, file);
     if (!rewrittenCss.has(file) && fs.existsSync(cached)) {
-      fs.copyFileSync(cached, path.join(root, file));
+      fs.copyFileSync(cached, path.join(root, styleFileName));
     }
   }
 

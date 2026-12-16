@@ -10,6 +10,7 @@ const require = createRequire(import.meta.url);
 const subfontDir = path.dirname(require.resolve("@turntrout/subfont/package.json"));
 const subfontRequire = createRequire(require.resolve("@turntrout/subfont/package.json"));
 const postcss = subfontRequire("postcss");
+const cssnano = subfontRequire("cssnano");
 const trace = require(path.join(subfontDir, "lib/fontTracerWorker.js"));
 const { uniqueCharsFromArray } = require(path.join(subfontDir, "lib/fontFaceHelpers.js"));
 const getCssRulesByProperty = require(path.join(subfontDir, "lib/getCssRulesByProperty.js"));
@@ -98,6 +99,11 @@ export function refreshSubsetStylesheet(css, cachedCss) {
     }
   }
   return substitutions ? fresh.toString() : null;
+}
+
+export async function minifyCss(css) {
+  const result = await postcss([cssnano()]).process(css, { from: undefined });
+  return result.css;
 }
 
 export function tracedFontText(html, css) {

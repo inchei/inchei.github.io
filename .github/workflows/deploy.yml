@@ -5,6 +5,8 @@ on:
     branches: [main, master]
   repository_dispatch:
     types: [memos]
+  schedule:
+    - cron: "23 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,9 +39,6 @@ jobs:
       - name: Install font subsetting dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install image encoders
-        run: sudo apt-get update && sudo apt-get install -y libjxl-tools libavif-bin ffmpeg
-
       - name: Install Hugo 0.172.2
         run: |
           curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
@@ -50,7 +49,7 @@ jobs:
       - name: Build
         working-directory: .
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "push" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             pnpm build --skip-memos
           else
             pnpm build

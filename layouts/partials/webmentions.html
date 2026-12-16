@@ -1,0 +1,176 @@
+{{- $mentions := slice -}}
+{{- with hugo.Data.webmentions -}}
+  {{- with index . $.RelPermalink -}}
+    {{- $mentions = . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $likes := where $mentions "property" "like-of" -}}
+{{- $reposts := where $mentions "property" "repost-of" -}}
+{{- $bookmarks := where $mentions "property" "bookmark-of" -}}
+
+{{- $responses := where (where (where $mentions "property" "ne" "like-of") "property" "ne" "repost-of") "property" "ne" "bookmark-of" -}}
+
+{{- $hasReactions := or (gt (len $likes) 0) (gt (len $reposts) 0) (gt (len $bookmarks) 0) -}}
+
+{{- $groups := slice
+  (dict "label" "喜歡" "items" $likes)
+  (dict "label" "轉發" "items" $reposts)
+  (dict "label" "收藏" "items" $bookmarks)
+-}}
+
+{{- $verbs := dict
+  "in-reply-to" "回應"
+  "mention-of" "提及"
+  "rsvp" "回覆"
+  "bookmark-of" "收藏"
+-}}
+
+{{- $rsvpLabels := dict
+  "yes" "參加"
+  "no" "不參加"
+  "maybe" "可能參加"
+  "interested" "感興趣"
+-}}
+
+{{- $maxLength := 140 -}}
+
+<section class="webmentions">
+  <h2>回應</h2>
+
+  {{- if $hasReactions }}
+  <div class="webmention-reactions">
+    {{- range $groups }}
+      {{- $label := .label }}
+      {{- with .items }}
+      <div class="webmention-group">
+        <span class="webmention-label">
+          {{ $label }}
+          <span class="webmention-count">{{ len . }}</span>
+        </span>
+
+        <ul class="webmention-faces">
+          {{- range . }}
+            {{- $href := .source | default .author.url }}
+            <li>
+              {{- if $href }}
+              <a href="{{ $href }}"
+                 title="{{ .author.name }} · {{ $label }}"
+                 target="_blank"
+                 rel="nofollow noopener ugc">
+              {{- else }}
+              <span title="{{ .author.name }} · {{ $label }}">
+              {{- end }}
+
+                {{- if .author.photo }}
+                <img src="{{ .author.photo }}"
+                     alt="{{ .author.name }}"
+                     width="32"
+                     height="32"
+                     loading="lazy"
+                     decoding="async"
+                     referrerpolicy="no-referrer">
+                {{- else }}
+                <span class="webmention-initial" aria-hidden="true">{{ .author.initial }}</span>
+                <span class="a11y">{{ .author.name }}</span>
+                {{- end }}
+
+              {{- if $href }}</a>{{ else }}</span>{{ end }}
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if gt (len $responses) 0 }}
+  <ul class="webmention-list">
+    {{- range $responses }}
+      {{- $source := .source -}}
+      {{- $verb := index $verbs .property | default "提及" -}}
+      {{- $content := .content | default "" -}}
+      {{- $content = strings.TrimSpace $content -}}
+      {{- $contentLength := strings.RuneCount $content -}}
+
+      <li class="webmention-item"{{ with .id }} id="wm-{{ . }}"{{ end }}>
+        {{- if .author.photo }}
+        <img class="webmention-avatar"
+             src="{{ .author.photo }}"
+             alt=""
+             width="40"
+             height="40"
+             loading="lazy"
+             decoding="async"
+             referrerpolicy="no-referrer">
+        {{- else }}
+        <span class="webmention-avatar webmention-initial" aria-hidden="true">{{ .author.initial }}</span>
+        {{- end }}
+
+        <div class="webmention-body">
+          <p class="webmention-meta">
+            {{- if .author.url }}
+            <a class="webmention-author"
+               href="{{ .author.url }}"
+               target="_blank"
+               rel="nofollow noopener ugc">{{ .author.name }}</a>
+            {{- else }}
+            <span class="webmention-author">{{ .author.name }}</span>
+            {{- end }}
+
+            <span class="webmention-verb">
+              {{ $verb }}
+              {{- if eq .property "rsvp" }}
+                ：{{ index $rsvpLabels .rsvp | default .rsvp }}
+              {{- end }}
+            </span>
+
+            {{- with .date }}
+            <time datetime="{{ . }}">{{ . }}</time>
+            {{- end }}
+
+            {{- with .name }}
+            <span class="webmention-title">
+              · {{- if $source }}
+              <a href="{{ $source }}"
+                 target="_blank"
+                 rel="nofollow noopener ugc">{{ . }}</a>
+              {{- else }}
+              {{ . }}
+              {{- end }}
+            </span>
+            {{- end }}
+          </p>
+
+          {{- if $content }}
+          <blockquote class="webmention-content">{{- if gt $contentLength $maxLength }}{{ substr $content 0 $maxLength }}…{{- else }}{{ $content }}{{- end }}
+          </blockquote>
+          {{- end }}
+      </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+
+  <form class="webmention-form"
+        method="post"
+        action="https://webmention.io/iccci.cc.cd/webmention">
+
+    <label for="webmention-source">
+      發送 <a href="https://webmention.net/" target="_blank" rel="noopener">Webmention</a>
+    </label>
+
+    <div class="webmention-form-row">
+      <input id="webmention-source"
+             name="source"
+             type="url"
+             inputmode="url"
+             placeholder="https://example.com/your-post"
+             required>
+
+      <input type="hidden" name="target" value="{{ .Permalink }}">
+
+      <button type="submit">發送</button>
+    </div>
+  </form>
+</section>

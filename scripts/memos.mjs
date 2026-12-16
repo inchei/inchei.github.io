@@ -3,8 +3,8 @@ import path from "node:path";
 
 const site = "https://memos.iccci.cc.cd";
 const endpoint = `${site}/api/memos?pageSize=100&filter=tag%20in%20%5B%22%E5%9B%BE%22%5D`;
-const directory = path.resolve("static/images/memos");
-const manifest = path.resolve("static/memos.json");
+const directory = path.resolve("assets/images/memos");
+const manifest = path.resolve("data/memos.json");
 const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/gif": "gif", "image/webp": "webp" };
 
 async function download(url, output) {
@@ -42,5 +42,6 @@ do {
   url = data.nextPageToken ? `${endpoint}&pageToken=${encodeURIComponent(data.nextPageToken)}` : null;
 } while (url);
 
+fs.mkdirSync(path.dirname(manifest), { recursive: true });
 fs.writeFileSync(manifest, `${JSON.stringify(items, null, 2)}\n`);
 console.log(`memos: ${items.length} images`);
