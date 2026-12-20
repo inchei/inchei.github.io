@@ -29,7 +29,7 @@ subtitle = "使用 Tor、i2p、YGG 等網絡並嘗試託管的體驗"
 
 ![Tor Circuit Diagram（圖源：[Tga.D](https://commons.wikimedia.org/wiki/File:Tor_Circuit_Diagram.svg)，CC BY-SA 4.0，經深色模式修改）](/images/darkweb/Tor_Circuit_Diagram.svg)
 
-如果目的地不需要离开 tor 网络，即目的地是 `.onion` 结尾的暗网，為了實現訪問明網不能做到的匿名，過程更加複雜。連接由暗網站點，即**洋葱服務**（Onion Service，或隱藏服務，Hidden Service）主動發起，它會連接3個不同的節點，作為自己的**介紹點**（Introduction Points），再把自己的**簽名**和3個介紹點的地址發送給記錄這些信息的目錄服務器（OSDir），存儲在[分佈式散列表](https://zh.wikipedia.org/zh-cn/%E5%88%86%E6%95%A3%E5%BC%8F%E9%9B%9C%E6%B9%8A%E8%A1%A8)（**DHT**，distributed hash table）中。DHT 技術最典型的運用可能是 BT 下載，為節點分配 ID，將內容按照散列值與 ID 計算的接近程度存儲在對應節點，實現無需查表即可逐步找到分散各處的內容。
+如果目的地不需要離開 tor 網絡，即目的地是 `.onion` 結尾的暗網，為了實現訪問明網不能做到的匿名，過程更加複雜。連接由暗網站點，即**洋葱服務**（Onion Service，或隱藏服務，Hidden Service）主動發起，它會連接3個不同的節點，作為自己的**介紹點**（Introduction Points），再把自己的**簽名**和3個介紹點的地址發送給記錄這些信息的目錄服務器（OSDir），存儲在[分佈式散列表](https://zh.wikipedia.org/zh-cn/%E5%88%86%E6%95%A3%E5%BC%8F%E9%9B%9C%E6%B9%8A%E8%A1%A8)（**DHT**，distributed hash table）中。DHT 技術最典型的運用可能是 BT 下載，為節點分配 ID，將內容按照散列值與 ID 計算的接近程度存儲在對應節點，實現無需查表即可逐步找到分散各處的內容。
 
 他人需要訪問時，先由 DHT 找到簽名和介紹點列表，通過 `.onion` 網址與簽名計算認證身份，另連接一個新的節點作為**會合點**（Rendezvous Point，來自法語），生成一個臨時密文，一份交給會合點，一份連同會合點信息交給其中一個介紹點，後者會把收到的信息發送給洋葱服務。洋葱服務帶着臨時密文連接會合點，若密文對應，則開始通過會合點與訪客傳遞信息。整個過程，所有提及的「連接」實際都經過了3跳，因此最後是6跳的傳遞。
 
@@ -117,7 +117,7 @@ I2P 也有類似 Ahmia 的[搜索引擎](https://navigating-the-darkweb.readthed
 
 和 I2P 面臨的情況一樣，YGG 站點大多也是鏡像，同時有 Tor 站點和 I2P 站點，最開始發現它的網站也是其中一員。同時，YGG 沒有易發現的搜索引擎，只有一個龐大的沒有索引的[結構網](http://51.15.204.214/)，起點完全在[官網的列表](https://yggdrasil-network.github.io/services.html)以及[社區的列表](https://cat.yggno.de/)上，想必遺漏非常多。此外<small>（又一次刻板印象地）</small>，社區中使用大量俄語<small>，而我有不接受機翻閲讀的強迫行為</small>。YGG 之前有一個基於 YGG 開發者原先參與貢獻的 [CJDNS](https://github.com/cjdelisle/cjdns) 的 [Hyperboria](https://hyperboria.net/) 網絡，2015 年左右不再活躍，YGG 社區的許多人來自這個社區。
 
-列表中有幾個搜索引擎，其中樸實無華毫無 CSS 的 [meshsearch](http://[200:e09b:7575:f2cd:3496:e5c0:c45f:4248]/meshsearch/) 最好用。唯二的中文站中有一個冷冷清清的[中文論壇](http://[201:cc14:d6c4:c15d:ce26:495c:2768:3398]/)（加油啊開論壇的），另一個竟然是一眼 AI Agent 的傑作。我都能想象它被下了什麼命令：請寫一個示例網站，使我在外面也能訪問。至於為何會找到這犄角旮旯的 YGG……也許他用了俄羅斯網絡？有些詭異，同時不禁感嘆這種角落也無法避免污染。
+列表中有幾個搜索引擎，其中樸實無華毫無 CSS 的 [meshsearch](http://[200:e09b:7575:f2cd:3496:e5c0:c45f:4248]/meshsearch/) 最好用。唯二的中文站中有一個冷冷清清的[中文論壇](http://[201:cc14:d6c4:c15d:ce26:495c:2768:3398]/)（加油啊開論壇的），另一個竟然是一眼 AI Agent 的傑作。我都能想象它被下了什麼命令：請寫一個示例網站，使我在外面也能訪問。至於為何會找到這犄角旮旯的 YGG……也許他用了俄羅斯網絡？有些詭異，同時不禁感歎這種角落也無法避免污染。
 
 如果只是想架網站的小學生，這大概才是最好選擇吧？速度比匿名網絡快多了，<small>而且很酷啊，直接用 IPv6 基礎設施什麼的，地址也是[廢棄的 IPv6 區段](https://yggdrasil-network.github.io/faq.html#will-yggdrasil-conflict-with-my-network-routing)，還有大網圖看。</small>
 
@@ -140,7 +140,7 @@ I2P 也有類似 Ahmia 的[搜索引擎](https://navigating-the-darkweb.readthed
 2. P2P（Peer-to-peer）網絡，採用經典的類似 BT 下載的 P2P 形式，但存儲的是網站，如 **ZeroNet**、**Hyphanet**、**IPFS**；
 3. 使用特別協議的網絡，如 **Gopher**、**Gemini**。
 
-因佔用存儲空間，我不是很想參與 P2P 網絡。這一列表中 [IPFS](https://ipfs.tech/) 可能是最有名的了吧？大概因為用於存儲文件，而且可以關聯區塊鏈實現永久證據文件保存，早就有所耳聞。[Hyphanet](https://www.hyphanet.org/) 在早期中文互聯網似乎小有名氣，那時叫作 Freenet，也是我唯一多看了幾眼的一個。網站大多來自十多年前，上面的博客叫 **flog**。如果想體驗 Neocities 式的復古網絡，這也是一个去處。雖説到處下載給人以可以長久儲存的錯覺，但根據 [Sébastien Damaye 書中提及的調查](https://navigating-the-darkweb.readthedocs.io/en/latest/chapter4_hyphanet.html#id96:~:text=According%20to%20a%20study%20performed%20by%20%E2%80%9CFreenet%20data%20stats%E2%80%9D%20since%202024%2C%20based%20on%20data%20collected%20from%20the%20%E2%80%9CFreefiles%E2%80%9D%20index%2C%20Hyphanet%20loses%20around%203%20GiB%20of%20file%20data%20every%20day)，2024 年 Hyphanet 每天丟失 3GiB 的文件，如果某個網站沒被大的索引站收錄，肯定命不久矣。而且，其內容安全完全依賴用户判断，雖然竟然看到了《ゆるゆり》前十三卷的資源，還是沒按下下載。至于 ZeroNet，它已經停止更新很久了，讓我們永遠懷念……即便只是隨便瀏覽一番，它們也在硬盤上留下了眾多文件，如果是我自己這讓別人佔用網絡傳輸都嫌太過分的個人網站，還是不要參與了。
+因佔用存儲空間，我不是很想參與 P2P 網絡。這一列表中 [IPFS](https://ipfs.tech/) 可能是最有名的了吧？大概因為用於存儲文件，而且可以關聯區塊鏈實現永久證據文件保存，早就有所耳聞。[Hyphanet](https://www.hyphanet.org/) 在早期中文互聯網似乎小有名氣，那時叫作 Freenet，也是我唯一多看了幾眼的一個。網站大多來自十多年前，上面的博客叫 **flog**。如果想體驗 Neocities 式的復古網絡，這也是一個去處。雖説到處下載給人以可以長久儲存的錯覺，但根據 [Sébastien Damaye 書中提及的調查](https://navigating-the-darkweb.readthedocs.io/en/latest/chapter4_hyphanet.html#id96:~:text=According%20to%20a%20study%20performed%20by%20%E2%80%9CFreenet%20data%20stats%E2%80%9D%20since%202024%2C%20based%20on%20data%20collected%20from%20the%20%E2%80%9CFreefiles%E2%80%9D%20index%2C%20Hyphanet%20loses%20around%203%20GiB%20of%20file%20data%20every%20day)，2024 年 Hyphanet 每天丟失 3GiB 的文件，如果某個網站沒被大的索引站收錄，肯定命不久矣。而且，其內容安全完全依賴用户判斷，雖然竟然看到了《ゆるゆり》前十三卷的資源，還是沒按下下載。至於 ZeroNet，它已經停止更新很久了，讓我們永遠懷念……即便只是隨便瀏覽一番，它們也在硬盤上留下了眾多文件，如果是我自己這讓別人佔用網絡傳輸都嫌太過分的個人網站，還是不要參與了。
 
 作為協議派代表的 Gopher 和 [Gemini](https://geminiprotocol.net/)，我第一次瞭解還是在很喜歡看的中文博客極客死亡計劃上，[一篇文章](https://www.geedea.pro/article/search-engines/#%e6%b7%b7%e6%b2%8c%e5%88%9d%e5%bc%80%e7%9a%84%e4%ba%92%e8%81%94%e7%bd%91)介紹了 Gopher 在 HTTPS 誕生之前給訪客指路的歷史，還由此看到了[另一個博客對 Gemini 的介紹和自己 Gemini 站點（**膠囊**）建設的描述](https://blog.cytrogen.icu/posts/d823.html)<small>（這也是個好看的博客）</small>。我嘗試用前者提及的 [Bombodillo](https://bombadillo.colorfield.space/) 訪問了後者的膠囊……回到多年以前那個打開 w3m 的時刻，受到協議限制，這些膠囊只有極簡的文字和鏈接。
 
@@ -201,7 +201,7 @@ server {
 
 ### I2P
 
-i2pd 也可直接 `pkg i i2pd` 安裝，但需要自行配置 runit 服務。作為重寫的項目，[i2pd 文檔](https://docs.i2pd.website/en/latest/)很完善，[eepsite 的配置](https://docs.i2pd.website/en/latest/tutorials/http/#host-anonymous-website)也在其中，在控制枱網頁即可查看 `.b32.i2p` 地址。
+i2pd 也可直接 `pkg i i2pd` 安裝，但需要自行配置 runit 服務。作為重寫的項目，[i2pd 文檔](https://docs.i2pd.website/en/latest/)很完善，[eepsite 的配置](https://docs.i2pd.website/en/latest/tutorials/http/#host-anonymous-website)也在其中，在控制台網頁即可查看 `.b32.i2p` 地址。
 
 I2P 的個性地址生成看起來更有希望一些，也在文檔裏有記載：提交計算好的申請給地址簿站點如 [reg.i2p](http://reg.i2p) 收錄，其他人訪問時到地址簿查到，或他們直接保存過這整個地址簿，就可以訪問了。生成可信申請用的工具 [i2pd-tools](https://github.com/PurpleI2P/i2pd-tools) AUR 包似乎出現了問題，但自己編譯也沒有多少問題。據 reg.i2p 説明，長時間無法訪問的 I2P 站點可能會被撤銷個性地址，這個地址還可以分配給他人，這不太有自信維持，畢竟經過體驗自己都不再有興趣頻繁瀏覽 eepsite 了，然而按照 [Sébastien Damaye 2024 年的統計](https://navigating-the-darkweb.readthedocs.io/en/latest/chapter3_i2p.html#thoughts-about-i2p:~:text=Only%2012%25%20of%20the%20eepsites%20indexed%20by%20reg%2Ei2p%20are%20alive)，上面只有 12% 的站點是可達的，在我計算時，這個數字是 1309 / 9652 = 13.6%，或許也不用憂慮。
 

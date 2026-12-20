@@ -7,7 +7,7 @@ aliases = ["/blog/2020/02/23/spider-for-magireco-repo/"]
 cover = "images/spider-for-magireco-repo/cover.png"
 +++
 
-網課效率過低，偷偷學起了 Python。從 12 日到現在，Python 多少也學了十天了。首先把[廖雪峰的 Python 教程](https://www.liaoxuefeng.com/wiki/1016959663602400)啃到了 IO 編程一節，然後又在知乎上看了一些爬蟲原理的綜述，接著又讀了 requests 和 BeautifulSoup 的文檔。對於一個總想著實際運用的人來說，其實也挺難熬的：一開始就定下了目標——下載曾經花很長時間在百度貼吧才陸陸續續看完的《魔法☆速報》。
+網課效率過低，偷偷學起了 Python。從 12 日到現在，Python 多少也學了十天了。首先把[廖雪峰的 Python 教程](https://www.liaoxuefeng.com/wiki/1016959663602400)啃到了 IO 編程一節，然後又在知乎上看了一些爬蟲原理的綜述，接着又讀了 requests 和 BeautifulSoup 的文檔。對於一個總想着實際運用的人來説，其實也挺難熬的：一開始就定下了目標——下載曾經花很長時間在百度貼吧才陸陸續續看完的《魔法☆速報》。
 
 《魔法☆速報》在[魔法紀錄中文維基](https://magireco.moe/wiki/%E9%A6%96%E9%A1%B5)上有專門的頁面，理論上可以在此頁上一個個看過去，然而文件大小較大，難以舒暢地觀看，最好的辦法也許是全部下載下來再離線觀看。出於學習效率的考慮，我直接跳過了 urllib 的學習而轉向 requests，而 BeautifulSoup 則是因為習慣了 CSS 抽象化的寫法而採用。忽略了效率，寫了一個自動下載來自維基的漫畫的爬蟲。
 
