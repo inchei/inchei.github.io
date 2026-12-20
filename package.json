@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "memos": "node scripts/memos.mjs",
+    "webmentions": "node scripts/webmentions.mjs",
     "subfont": "node scripts/subfont.mjs",
     "emoji": "node scripts/emoji.mjs"
   },

@@ -5,9 +5,16 @@ on:
     branches: [main, master]
   repository_dispatch:
     types: [memos]
-  schedule:
-    - cron: "23 3 * * *"
   workflow_dispatch:
+    inputs:
+      update_memos:
+        description: Update memos
+        type: boolean
+        default: false
+      update_webmentions:
+        description: Update webmentions
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,14 +53,17 @@ jobs:
           sudo mv /tmp/hugo /usr/local/bin/hugo
           hugo version
 
+      - name: Update memos
+        if: github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && inputs.update_memos)
+        run: pnpm memos
+
+      - name: Update webmentions
+        if: github.event_name == 'workflow_dispatch' && inputs.update_webmentions
+        run: pnpm webmentions
+
       - name: Build
         working-directory: .
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == "push" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            pnpm build --skip-memos
-          else
-            pnpm build
-          fi
+        run: pnpm build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
