@@ -14,7 +14,7 @@ const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
 const concurrency = Math.max(1, Number(process.env.SUBFONT_CONCURRENCY ?? 4));
 const runtimeText = "淺";
 
-const OPTIONS_KEY = `font-tracer-v3;formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
+const OPTIONS_KEY = `font-tracer-v4;formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
 
 const cacheDir = path.join(repoRoot, "cache", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
@@ -59,7 +59,7 @@ function findPages(directory) {
 
 function inputHash() {
   const parts = [OPTIONS_KEY, fontRelevantCss(stylesheet)];
-  for (const name of ["kiwi-maru.woff2", "seal.woff2", "seal.woff"]) {
+  for (const name of ["blog-rounded.woff2", "seal.woff2", "seal.woff"]) {
     const file = path.join(repoRoot, "static", "fonts", name);
     if (fs.existsSync(file)) {
       parts.push(fs.readFileSync(file));
