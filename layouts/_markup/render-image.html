@@ -11,7 +11,7 @@
     {{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width "class" $class) -}}
 {{- if .IsBlock -}}
     </label>
-    <label for="{{ $id }}"><div class="zoom-overlay">{{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width "class" $class) -}}</div></label>
+    <label for="{{ $id }}" aria-hidden="true"><div class="zoom-overlay">{{- partial "picture.html" (dict "src" $src "alt" .PlainText "title" .Title "width" $width "class" $class) -}}</div></label>
 <figcaption>{{ .Text }}</figcaption>
 </figure>
 {{- end -}}
