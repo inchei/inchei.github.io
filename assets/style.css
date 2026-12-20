@@ -413,11 +413,20 @@ blockquote {
 
 article aside:not(.toc),
 article .sidenote {
-  display: block;
   margin-block: 1rem;
   margin-inline: 0;
   font-size: .85em;
   line-height: 1.6;
+}
+
+article aside:not(.toc)::before,
+article .sidenote::before {
+  content: "（";
+}
+
+article aside:not(.toc)::after,
+article .sidenote::after {
+  content: "）";
 }
 
 del,
@@ -443,12 +452,20 @@ td {
 @media (min-width: 62rem) {
   article aside:not(.toc),
   article .sidenote {
+    display: block;
     float: left;
     clear: left;
     width: var(--toc-width);
     margin: .2rem var(--toc-gap) .5rem calc(-1 * (var(--toc-width) + var(--toc-gap)));
     font-size: .8em;
     line-height: 1.5;
+  }
+
+  article aside:not(.toc)::before,
+  article .sidenote::before,
+  article aside:not(.toc)::after,
+  article .sidenote::after {
+    content: "";
   }
 }
 
