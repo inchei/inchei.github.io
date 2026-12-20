@@ -88,10 +88,29 @@ function readManifest() {
   }
 }
 
+function printMissingGlyphWarnings(output) {
+  const lines = output.split(/\r?\n/);
+  const warning = [];
+  let inWarning = false;
+  for (const line of lines) {
+    if (line.includes("Missing glyph fallback detected.")) {
+      inWarning = true;
+      warning.push(line);
+    } else if (inWarning && /^\s{9,}/.test(line)) {
+      warning.push(line);
+    } else {
+      inWarning = false;
+    }
+  }
+  if (warning.length > 0) {
+    console.warn(warning.join("\n"));
+  }
+}
+
 function runSubfont(page, workDir) {
   const binary = path.join(repoRoot, "node_modules", ".bin", "subfont");
   const args = [
-    path.join(workDir, page),
+    page,
     "--root",
     workDir,
     "--canonical-root",
@@ -106,17 +125,17 @@ function runSubfont(page, workDir) {
     runtimeText,
     "--concurrency",
     "1",
-    "--silent",
   ];
 
   return new Promise((resolve, reject) => {
-    const child = spawn(binary, args, { cwd: repoRoot });
+    const child = spawn(binary, args, { cwd: workDir });
     let output = "";
     child.stdout.on("data", (chunk) => (output += chunk));
     child.stderr.on("data", (chunk) => (output += chunk));
     child.on("error", reject);
     child.on("close", (code) => {
       if (code === 0) {
+        printMissingGlyphWarnings(output);
         resolve(output);
       } else {
         reject(new Error(`subfont exited with ${code}\n${output}`));
