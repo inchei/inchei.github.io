@@ -314,14 +314,14 @@ html[data-theme="dark"] .zoom-overlay img.dark-invert {
   }
 }
 
-h1 .subtitle {
-  font-size: .6em;
-  font-weight: normal;
+hgroup h1 {
+  margin-bottom: 0;
 }
 
-.article-header h1 a {
-  color: inherit;
-  text-decoration: none;
+hgroup .subtitle {
+  margin-top: 0;
+  font-size: 1.2em;
+  font-weight: normal;
 }
 
 .cover picture {
@@ -602,33 +602,7 @@ td {
 }
 
 .webmention-faces a {
-  display: block;
-  border-radius: 50%;
   text-decoration: none;
-}
-
-.webmention-faces img,
-.webmention-avatar {
-  display: block;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--border);
-}
-
-.webmention-initial {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--border);
-  color: var(--background);
-  font-size: .8em;
-  font-weight: bold;
-  line-height: 1;
 }
 
 .webmention-list {
@@ -644,12 +618,6 @@ td {
   display: flex;
   align-items: flex-start;
   gap: .75rem;
-}
-
-.webmention-avatar {
-  flex: 0 0 2.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
 }
 
 .webmention-body {
@@ -675,19 +643,6 @@ td {
 .webmention-meta time {
   margin-left: .35rem;
   font-size: .85em;
-}
-
-.webmention-content {
-  margin: .35rem 0;
-  padding-left: .75rem;
-  font-size: .95em;
-  line-height: 1.6;
-  white-space: pre-line;
-}
-
-.webmention-source {
-  font-size: .8em;
-  opacity: .75;
 }
 
 .webmention-form {

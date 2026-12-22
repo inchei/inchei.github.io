@@ -3,7 +3,7 @@
     {{- $src := printf "/%s" (strings.TrimPrefix "/" .) -}}
     {{ partial "picture.html" (dict "src" $src "alt" "" "loading" "async")}}
     </div>{{ end }}{{ end }}
-{{ define "main" }}<article><header class="article-header"><h1 class="p-name"><a class="u-url" href="{{ .Permalink }}">{{ .Title }}</a>{{ with .Params.extra.subtitle }}<br><div class="subtitle">{{ . }}</div>{{ end }}</h1>
+{{ define "main" }}<article><header class="article-header"><hgroup><h1 class="p-name">{{ .Title }}</h1>{{ with .Params.extra.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}</hgroup>
 {{ $published := .Date.Format "2006-01-02" -}}
 <p><time class="dt-published" datetime="{{ $published }}">{{ $published }}</time>
 {{- with .Params.updated }}

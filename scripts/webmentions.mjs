@@ -180,20 +180,11 @@ function timestamp(item) {
 function normalizeAuthor(item) {
   const author = item.author && typeof item.author === "object" ? item.author : {};
   const source = safeUrl(item.url) || safeUrl(item["wm-source"]);
-  let name = typeof author.name === "string" ? author.name.trim() : "";
-  if (!name && source) {
-    try {
-      name = new URL(source).hostname;
-    } catch {
-      name = "";
-    }
-  }
-  if (!name) name = "匿名";
+  const name = (typeof author.name === "string" && author.name.trim()) ||
+    (source && new URL(source).hostname) || "匿名";
   return {
     name,
     url: safeUrl(author.url),
-    photo: safeUrl(author.photo),
-    initial: Array.from(name)[0]?.toUpperCase() || "?",
   };
 }
 
@@ -209,15 +200,9 @@ function propertyOf(item) {
 function normalizeMention(item, base) {
   const target = safeUrl(item["wm-target"]);
   if (!target) return null;
-  let url;
-  try {
-    url = new URL(target);
-  } catch {
-    return null;
-  }
+  const url = new URL(target);
   if (url.origin !== base.origin) return null;
-  let pathname = url.pathname;
-  if (!pathname.endsWith("/")) pathname += "/";
+  const pathname = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
   return {
     pathname,
     mention: {

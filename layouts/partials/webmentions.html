@@ -1,9 +1,4 @@
-{{- $mentions := slice -}}
-{{- with hugo.Data.webmentions -}}
-  {{- with index . $.RelPermalink -}}
-    {{- $mentions = . -}}
-  {{- end -}}
-{{- end -}}
+{{- $mentions := index (hugo.Data.webmentions | default dict) .RelPermalink | default slice -}}
 
 {{- $likes := where $mentions "property" "like-of" -}}
 {{- $reposts := where $mentions "property" "repost-of" -}}
@@ -23,7 +18,6 @@
   "in-reply-to" "回應"
   "mention-of" "提及"
   "rsvp" "回覆"
-  "bookmark-of" "收藏"
 -}}
 
 {{- $rsvpLabels := dict
@@ -32,8 +26,6 @@
   "maybe" "可能參加"
   "interested" "感興趣"
 -}}
-
-{{- $maxLength := 140 -}}
 
 <section class="webmentions">
   <h2>回應</h2>
@@ -62,18 +54,7 @@
               <span title="{{ .author.name }} · {{ $label }}">
               {{- end }}
 
-                {{- if .author.photo }}
-                <img src="{{ .author.photo }}"
-                     alt="{{ .author.name }}"
-                     width="32"
-                     height="32"
-                     loading="lazy"
-                     decoding="async"
-                     referrerpolicy="no-referrer">
-                {{- else }}
-                <span class="webmention-initial" aria-hidden="true">{{ .author.initial }}</span>
-                <span class="a11y">{{ .author.name }}</span>
-                {{- end }}
+                {{ .author.name }}
 
               {{- if $href }}</a>{{ else }}</span>{{ end }}
             </li>
@@ -90,24 +71,8 @@
     {{- range $responses }}
       {{- $source := .source -}}
       {{- $verb := index $verbs .property | default "提及" -}}
-      {{- $content := .content | default "" -}}
-      {{- $content = strings.TrimSpace $content -}}
-      {{- $contentLength := strings.RuneCount $content -}}
 
       <li class="webmention-item"{{ with .id }} id="wm-{{ . }}"{{ end }}>
-        {{- if .author.photo }}
-        <img class="webmention-avatar"
-             src="{{ .author.photo }}"
-             alt=""
-             width="40"
-             height="40"
-             loading="lazy"
-             decoding="async"
-             referrerpolicy="no-referrer">
-        {{- else }}
-        <span class="webmention-avatar webmention-initial" aria-hidden="true">{{ .author.initial }}</span>
-        {{- end }}
-
         <div class="webmention-body">
           <p class="webmention-meta">
             {{- if .author.url }}
@@ -143,10 +108,7 @@
             {{- end }}
           </p>
 
-          {{- if $content }}
-          <blockquote class="webmention-content">{{- if gt $contentLength $maxLength }}{{ substr $content 0 $maxLength }}…{{- else }}{{ $content }}{{- end }}
-          </blockquote>
-          {{- end }}
+        </div>
       </li>
     {{- end }}
   </ul>
