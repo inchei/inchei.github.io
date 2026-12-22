@@ -4,7 +4,12 @@
     {{ partial "picture.html" (dict "src" $src "alt" "" "loading" "async")}}
     </div>{{ end }}{{ end }}
 {{ define "main" }}<article><header class="article-header"><h1 class="p-name"><a class="u-url" href="{{ .Permalink }}">{{ .Title }}</a>{{ with .Params.extra.subtitle }}<br><div class="subtitle">{{ . }}</div>{{ end }}</h1>
-<p><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p></header>
+{{ $published := .Date.Format "2006-01-02" -}}
+<p><time class="dt-published" datetime="{{ $published }}">{{ $published }}</time>
+{{- with .Params.updated }}
+    {{- $updated := time.Format "2006-01-02" . -}}
+    {{- if ne $updated $published }} · 最後修改於 <time class="dt-updated" datetime="{{ $updated }}">{{ $updated }}</time>{{ end -}}
+{{ end }}</p></header>
 <div class="article-layout">
 {{ if .Params.toc }}{{ with .TableOfContents }}
 <aside class="toc">

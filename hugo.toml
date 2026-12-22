@@ -54,6 +54,10 @@ name = "北河天文台"
 url = "https://pediastrum.com"
 description = "白葱天文台"
 [[params.links]]
+name = "AAAyeki"
+url = "https://leonsuzhengyi.github.io"
+description = "可讀性非常一般的班友數學"
+[[params.links]]
 name = "Chatseeon的小世界"
 url = "https://csworldlet.top"
 description = "班友"
