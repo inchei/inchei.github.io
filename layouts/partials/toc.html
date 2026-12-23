@@ -1,0 +1,8 @@
+{{- $data := partial "toc-data.html" . -}}
+{{- if $data.items -}}
+<nav id="TableOfContents">
+  <ul>
+    {{- partial "toc-items.html" (dict "nodes" .Fragments.Headings "byID" $data.byID) -}}
+  </ul>
+</nav>
+{{- end -}}

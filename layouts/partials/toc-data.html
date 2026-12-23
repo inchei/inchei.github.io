@@ -1,0 +1,26 @@
+{{- $headingScratch := newScratch -}}
+{{- $headingScratch.Set "count" 0 -}}
+{{- partial "toc-flatten.html" (dict "nodes" .Fragments.Headings "scratch" $headingScratch) -}}
+{{- $items := $headingScratch.GetSortedMapValues "items" -}}
+{{- $headingScratch.Set "byID" dict -}}
+{{- range $i, $item := $items -}}
+  {{- $next := add $i 1 -}}
+  {{- $close := -1 -}}
+  {{- range $j, $other := $items -}}
+    {{- if and (gt $j $i) (le $other.Level $item.Level) (eq $close -1) -}}
+      {{- $close = $j -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $info := dict
+    "ID" $item.ID
+    "Level" $item.Level
+    "Title" $item.Title
+    "Index" $i
+    "Next" $next
+    "HasNext" (lt $next (len $items))
+    "Close" $close
+    "HasClose" (ge $close 0)
+  -}}
+  {{- $headingScratch.SetInMap "byID" $item.ID $info -}}
+{{- end -}}
+{{- return (dict "items" $items "byID" ($headingScratch.Get "byID")) -}}

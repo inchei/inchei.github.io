@@ -1,0 +1,10 @@
+{{- range .nodes -}}
+  {{- if and (ge .Level 2) .ID -}}
+    {{- $i := $.scratch.Get "count" -}}
+    {{- $.scratch.Set "count" (add $i 1) -}}
+    {{- $.scratch.SetInMap "items" (printf "%06d" $i) (dict "ID" .ID "Level" .Level "Title" .Title) -}}
+  {{- end -}}
+  {{- with .Headings -}}
+    {{- partial "toc-flatten.html" (dict "nodes" . "scratch" $.scratch) -}}
+  {{- end -}}
+{{- end -}}

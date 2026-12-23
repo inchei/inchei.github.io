@@ -11,9 +11,9 @@
     {{- if ne $updated $published }} · 最後修改於 <time class="dt-updated" datetime="{{ $updated }}">{{ $updated }}</time>{{ end -}}
 {{ end }}</p></header>
 <div class="article-layout">
-{{ if .Params.toc }}{{ with .TableOfContents }}
+{{ if .Params.toc }}{{ $toc := partial "toc.html" . }}{{ with $toc }}
 <aside class="toc">
-<input type="checkbox" id="toc-toggle" class="toc-toggle">
+<input type="checkbox" id="toc-toggle" class="toc-toggle visually-hidden">
 <label for="toc-toggle" class="toc-label">目錄</label>
 <div class="toc-nav">{{ . }}</div>
 </aside>

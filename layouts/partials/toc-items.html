@@ -1,0 +1,19 @@
+{{- range .nodes -}}
+  {{- if and (ge .Level 2) .ID -}}
+    {{- $info := index $.byID .ID -}}
+    <li>
+      <a href="#{{ .ID }}" style="--toc-animations: toc-enter{{ if $info.HasNext }}, toc-leave{{ end }}; --toc-timelines: --toc-{{ $info.Index }}{{ if $info.HasNext }}, --toc-{{ $info.Next }}{{ end }};">{{ .Title }}</a>
+      {{- with .Headings }}
+      <div class="toc-group" style="--toc-animations: toc-open{{ if $info.HasClose }}, toc-close{{ end }}; --toc-timelines: --toc-{{ $info.Index }}{{ if $info.HasClose }}, --toc-{{ $info.Close }}{{ end }};">
+        <ul>
+          {{- partial "toc-items.html" (dict "nodes" . "byID" $.byID) -}}
+        </ul>
+      </div>
+      {{- end }}
+    </li>
+  {{- else -}}
+    {{- with .Headings -}}
+      {{- partial "toc-items.html" (dict "nodes" . "byID" $.byID) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

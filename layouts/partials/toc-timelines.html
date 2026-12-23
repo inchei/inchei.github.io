@@ -1,0 +1,11 @@
+{{- $data := partial "toc-data.html" . -}}
+{{- with $data.items }}
+<style>
+  .article-layout {
+    --toc-scope: {{ range $i, $_ := . }}{{ if $i }}, {{ end }}--toc-{{ $i }}{{ end }};
+  }
+  {{ range $i, $item := . -}}
+  .e-content [id="{{ $item.ID }}"] { --toc-heading: --toc-{{ $i }}; }
+  {{ end -}}
+</style>
+{{- end -}}
