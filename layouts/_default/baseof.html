@@ -10,6 +10,7 @@
 <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/fzv7c0er1s3x0jpw">
 {{ if .IsPage }}<link rel="webmention" href="https://webmention.io/iccci.cc.cd/webmention" />{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="preload" href="/fonts/seal.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
 <link rel="stylesheet" href="{{ (resources.Get "style.css" | fingerprint).RelPermalink }}">
 {{ if and .IsPage .Params.toc }}{{ partial "toc-timelines.html" . }}{{ end }}
 <link rel="icon" href="/favicon.ico" sizes="any">

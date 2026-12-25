@@ -1,7 +1,7 @@
 {{ define "header" }}<p class="logo"><a href="/">{{ partial "logo.html" . }}</a></p>
 {{ with .Params.extra.cover }}<div class="cover">
     {{- $src := printf "/%s" (strings.TrimPrefix "/" .) -}}
-    {{ partial "picture.html" (dict "src" $src "alt" "" "loading" "async")}}
+    {{ partial "picture.html" (dict "src" $src "alt" "" "loading" "eager" "fetchpriority" "high")}}
     </div>{{ end }}{{ end }}
 {{ define "main" }}<article><header class="article-header"><hgroup><h1 class="p-name">{{ .Title }}</h1>{{ with .Params.extra.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}</hgroup>
 {{ $published := .Date.Format "2006-01-02" -}}

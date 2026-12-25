@@ -13,15 +13,35 @@ const repoRoot = path.resolve(
 const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
 const concurrency = Math.max(1, Number(process.env.SUBFONT_CONCURRENCY ?? 4));
 const runtimeText = "淺";
-const MANIFEST_VERSION = 2;
+const MANIFEST_VERSION = 3;
 
-const OPTIONS_KEY = `font-tracer-v4;formats=woff2;fallbacks=no;display=swap;fonts=external;text=${runtimeText}`;
+const OPTIONS_KEY = `font-tracer-v7;formats=woff2;fallbacks=no;display=swap;fonts=external;logo=outside-subfont;text=${runtimeText}`;
 
 const cacheDir = path.join(repoRoot, "cache", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
 const sharedCss = ["style.css"];
 const styleLinkPattern = /<link rel="stylesheet" href="(\/style(?:\.min)?(?:\.[a-f0-9]+)?\.css)">/;
 const stylesheet = fs.readFileSync(path.join(repoRoot, "assets", "style.css"), "utf8");
+
+function extractSealFontFace(css) {
+  return (
+    css.match(/@font-face\s*\{[^}]*\}/g)?.find((rule) =>
+      /王汉宗印篆体繁/.test(rule),
+    ) ?? ""
+  );
+}
+
+function stripSealFontFace(css) {
+  return css.replace(/@font-face\s*\{[^}]*\}/g, (rule) =>
+    /王汉宗印篆体繁/.test(rule) ? "" : rule,
+  );
+}
+
+const sealFontFaceRule = extractSealFontFace(stylesheet);
+if (!sealFontFaceRule) {
+  throw new Error('logo font @font-face ("王汉宗印篆体繁") not found');
+}
+const subfontStylesheet = stripSealFontFace(stylesheet);
 
 function sha256(...parts) {
   const hash = crypto.createHash("sha256");
@@ -59,12 +79,10 @@ function findPages(directory) {
 }
 
 function inputHash() {
-  const parts = [OPTIONS_KEY, fontRelevantCss(stylesheet)];
-  for (const name of ["blog-rounded.woff2", "seal.woff2", "seal.woff"]) {
-    const file = path.join(repoRoot, "static", "fonts", name);
-    if (fs.existsSync(file)) {
-      parts.push(fs.readFileSync(file));
-    }
+  const parts = [OPTIONS_KEY, fontRelevantCss(subfontStylesheet)];
+  const file = path.join(repoRoot, "static", "fonts", "blog-rounded.woff2");
+  if (fs.existsSync(file)) {
+    parts.push(fs.readFileSync(file));
   }
   const subfontPackage = path.join(
     repoRoot,
@@ -78,7 +96,10 @@ function inputHash() {
 }
 
 function pageHash(baseHash, html) {
-  return sha256(baseHash, JSON.stringify(tracedFontText(html, stylesheet)));
+  return sha256(
+    baseHash,
+    JSON.stringify(tracedFontText(html, subfontStylesheet)),
+  );
 }
 
 function readManifest() {
@@ -115,6 +136,21 @@ function referencedFonts(css) {
       ),
     ),
   ].sort();
+}
+
+function injectSubfontStylesheet(html, cssName) {
+  const cssLink = `<link rel="stylesheet" href="/subfont/${cssName}">`;
+  if (html.includes(cssLink)) return html;
+  const styleLink = html.match(styleLinkPattern)?.[0];
+  if (!styleLink) return html;
+  return html.replace(styleLink, `${cssLink}${styleLink}`);
+}
+
+function stripSealFontFaceFromStylesheet(workDir) {
+  const file = path.join(workDir, styleFileName);
+  if (fs.existsSync(file)) {
+    fs.writeFileSync(file, stripSealFontFace(fs.readFileSync(file, "utf8")));
+  }
 }
 
 function printMissingGlyphWarnings(output) {
@@ -207,13 +243,15 @@ for (const page of pagePaths) {
   const hash = pageHash(baseHash, html);
   const old = oldManifest.pages?.[page];
   const oldCssPath = old?.css && path.join(cacheDir, old.css);
+  let oldCss = null;
   let oldFonts = null;
   if (
     old?.hash === hash &&
     /^fonts-[a-f0-9]+\.css$/.test(old.css) &&
     fs.existsSync(oldCssPath)
   ) {
-    oldFonts = referencedFonts(fs.readFileSync(oldCssPath, "utf8"));
+    oldCss = fs.readFileSync(oldCssPath, "utf8");
+    oldFonts = referencedFonts(oldCss);
     if (!oldFonts.every((file) => fs.existsSync(path.join(cacheDir, file)))) {
       oldFonts = null;
     }
@@ -228,10 +266,9 @@ for (const page of pagePaths) {
         path.join(subfontOut, file),
       );
     }
-    const link = `<link rel="stylesheet" href="/subfont/${old.css}">`;
-    const styleLink = html.match(styleLinkPattern)?.[0];
-    if (!html.includes(link) && styleLink) {
-      fs.writeFileSync(full, html.replace(styleLink, `${link}${styleLink}`));
+    const updatedHtml = injectSubfontStylesheet(html, old.css);
+    if (updatedHtml !== html) {
+      fs.writeFileSync(full, updatedHtml);
     }
   } else {
     todo.push({ page, hash });
@@ -246,7 +283,7 @@ if (todo.length === 0 && oldManifest.stylesheetHash !== stylesheetHash) {
     ? refreshSubsetStylesheet(stylesheet, fs.readFileSync(cachedCss, "utf8"))
     : null;
   if (refreshed !== null) {
-    const css = await minifyCss(refreshed);
+    const css = await minifyCss(`${sealFontFaceRule}\n${refreshed}`);
     fs.writeFileSync(cachedCss, css);
     fs.writeFileSync(path.join(root, styleFileName), css);
     rewrittenCss.add("style.css");
@@ -269,6 +306,7 @@ async function worker() {
     const started = Date.now();
     try {
       fs.cpSync(pristine, workDir, { recursive: true });
+      stripSealFontFaceFromStylesheet(workDir);
       await runSubfont(page, workDir);
 
       fs.copyFileSync(path.join(workDir, page), path.join(root, page));
@@ -351,7 +389,7 @@ async function worker() {
           : file;
         const output =
           cacheName === "style.css"
-            ? await minifyCss(contents.toString())
+            ? await minifyCss(`${sealFontFaceRule}\n${contents.toString()}`)
             : contents;
         fs.writeFileSync(path.join(root, file), output);
         fs.writeFileSync(path.join(cacheDir, cacheName), output);

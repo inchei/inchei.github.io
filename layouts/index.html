@@ -1,7 +1,7 @@
 {{ define "header" }}<h1 class="visually-hidden">牙子集</h1><p class="logo" aria-hidden="true">{{ partial "logo.html" . }}</p>{{ end }}
 {{ define "main" }}<div class="noscript" id="memos"></div>
-<noscript><div id="memos-fallback"><a href="https://memos.iccci.cc.cd/memos/UcRbnhcZBQ97yJqpxGT9Uk" target="_blank">{{ partial "picture.html" (dict "src" "/images/memos/aPPAP6WnoiAoh5csoecxea.webp" "alt" "" "loading" "eager") }}</a></div></noscript>
-{{ with hugo.Data.memos }}<template id="memos-pool">{{ range . }}<a href="https://memos.iccci.cc.cd/{{ .memo }}" target="_blank">{{ partial "picture.html" (dict "src" .image "alt" "" "loading" "eager") }}</a>{{ end }}</template>{{ end }}
+<noscript><div id="memos-fallback"><a href="https://memos.iccci.cc.cd/memos/UcRbnhcZBQ97yJqpxGT9Uk" target="_blank">{{ partial "picture.html" (dict "src" "/images/memos/aPPAP6WnoiAoh5csoecxea.webp" "alt" "" "loading" "eager" "fetchpriority" "high") }}</a></div></noscript>
+{{ with hugo.Data.memos }}<template id="memos-pool">{{ range . }}<a href="https://memos.iccci.cc.cd/{{ .memo }}" target="_blank">{{ partial "picture.html" (dict "src" .image "alt" "" "loading" "eager" "fetchpriority" "high") }}</a>{{ end }}</template>{{ end }}
 <script src="{{ (resources.Get "memos.js" | minify | fingerprint).RelPermalink }}"></script>
 {{- $year := "" -}}
 <ul class="archive">{{ range (where (where site.RegularPages "Section" "blog") "Params.extra.draft" "ne" true).ByDate.Reverse }}{{ $postYear := .Date.Format "2006" }}<li><span class="date">{{ if ne $postYear $year }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ $postYear }}</time>{{ end }}</span><span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.extra.subtitle }} <span class="subtitle">{{ . }}</span>{{ end }}</span></li>{{ $year = $postYear }}{{ end }}</ul>{{ end }}
