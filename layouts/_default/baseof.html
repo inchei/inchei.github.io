@@ -18,6 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="RSS">
+<script src="{{ (resources.Get "memos.js" | minify | fingerprint).RelPermalink }}" blocking="render" async></script>
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
 <noscript><style>.noscript { display: none !important; }</style></noscript>
 </head>
