@@ -75,6 +75,6 @@
 <picture>
 {{- if $useAvif }}<source srcset="{{ $avif.RelPermalink }}" type="image/avif">{{ end -}}
 {{- if and $hasWebp (not $isWebp) }}<source srcset="{{ $webp.RelPermalink }}" type="image/webp">{{ end -}}
-<img src="{{ $resource.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ .loading | default "lazy" }}">
+<img src="{{ $resource.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ .loading | default "lazy" }}" fetchpriority="{{ .fetchpriority | default ""}}">
 </picture>
 {{- end -}}
