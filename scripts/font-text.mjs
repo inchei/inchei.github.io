@@ -57,7 +57,11 @@ export function fontRelevantCss(css) {
       extra.push([node.parent.selector, node.prop, node.value, node.important]);
     }
   });
-  return JSON.stringify({ rules, extra });
+  // PostCSS gives every parser input a random `id`; omitting the input
+  // metadata keeps the cache fingerprint stable across processes.
+  return JSON.stringify({ rules, extra }, (key, value) =>
+    key === "inputs" ? undefined : value,
+  );
 }
 
 // Reapply only subfont's verified font-family substitutions to a fresh copy

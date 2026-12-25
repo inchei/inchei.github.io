@@ -13,8 +13,9 @@ const repoRoot = path.resolve(
 const root = path.resolve(process.argv[2] ?? path.join(repoRoot, "public"));
 const concurrency = Math.max(1, Number(process.env.SUBFONT_CONCURRENCY ?? 4));
 const runtimeText = "淺";
+const MANIFEST_VERSION = 2;
 
-const OPTIONS_KEY = `font-tracer-v4;formats=woff2;fallbacks=no;display=swap;text=${runtimeText}`;
+const OPTIONS_KEY = `font-tracer-v4;formats=woff2;fallbacks=no;display=swap;fonts=external;text=${runtimeText}`;
 
 const cacheDir = path.join(repoRoot, "cache", "subfont");
 const cacheManifest = path.join(cacheDir, "manifest.json");
@@ -82,10 +83,38 @@ function pageHash(baseHash, html) {
 
 function readManifest() {
   try {
-    return JSON.parse(fs.readFileSync(cacheManifest, "utf8"));
+    const manifest = JSON.parse(fs.readFileSync(cacheManifest, "utf8"));
+    if (manifest.version !== MANIFEST_VERSION) {
+      return { version: MANIFEST_VERSION, pages: {} };
+    }
+    return manifest;
   } catch {
-    return { version: 1, pages: {} };
+    return { version: MANIFEST_VERSION, pages: {} };
   }
+}
+
+function externalizeFonts(css) {
+  const fonts = new Map();
+  const outputCss = css.replace(
+    /url\((["']?)data:font\/woff2;base64,([^)"']+)\1\)/g,
+    (_match, _quote, base64) => {
+      const data = Buffer.from(base64, "base64");
+      const file = `font-${sha256(data).slice(0, 16)}.woff2`;
+      fonts.set(file, data);
+      return `url("/subfont/${file}")`;
+    },
+  );
+  return { css: outputCss, fonts };
+}
+
+function referencedFonts(css) {
+  return [
+    ...new Set(
+      [...css.matchAll(/\/subfont\/(font-[a-f0-9]+\.woff2)/g)].map(
+        (match) => match[1],
+      ),
+    ),
+  ].sort();
 }
 
 function printMissingGlyphWarnings(output) {
@@ -177,14 +206,28 @@ for (const page of pagePaths) {
   const html = fs.readFileSync(full, "utf8");
   const hash = pageHash(baseHash, html);
   const old = oldManifest.pages?.[page];
+  const oldCssPath = old?.css && path.join(cacheDir, old.css);
+  let oldFonts = null;
   if (
     old?.hash === hash &&
     /^fonts-[a-f0-9]+\.css$/.test(old.css) &&
-    fs.existsSync(path.join(cacheDir, old.css))
+    fs.existsSync(oldCssPath)
   ) {
-    newPages[page] = old;
+    oldFonts = referencedFonts(fs.readFileSync(oldCssPath, "utf8"));
+    if (!oldFonts.every((file) => fs.existsSync(path.join(cacheDir, file)))) {
+      oldFonts = null;
+    }
+  }
+  if (oldFonts !== null) {
+    newPages[page] = { ...old, fonts: oldFonts };
     cached.push(page);
-    fs.copyFileSync(path.join(cacheDir, old.css), path.join(subfontOut, old.css));
+    fs.copyFileSync(oldCssPath, path.join(subfontOut, old.css));
+    for (const file of oldFonts) {
+      fs.copyFileSync(
+        path.join(cacheDir, file),
+        path.join(subfontOut, file),
+      );
+    }
     const link = `<link rel="stylesheet" href="/subfont/${old.css}">`;
     const styleLink = html.match(styleLinkPattern)?.[0];
     if (!html.includes(link) && styleLink) {
@@ -236,14 +279,23 @@ async function worker() {
         /href="\/subfont\/(fonts-[a-f0-9]+\.css)"/,
       );
       const cssName = match?.[1] ?? null;
+      const fontFiles = new Set();
+      let css = null;
       if (cssName && fs.existsSync(pageSubfont)) {
         const source = path.join(pageSubfont, cssName);
         if (fs.existsSync(source)) {
-          const css = fs
+          const rawCss = fs
             .readFileSync(source, "utf8")
             .replace(/;?unicode-range:[^}]*/g, "");
+          const externalized = externalizeFonts(rawCss);
+          css = externalized.css;
           fs.writeFileSync(path.join(subfontOut, cssName), css);
           fs.writeFileSync(path.join(cacheDir, cssName), css);
+          for (const [file, data] of externalized.fonts) {
+            fs.writeFileSync(path.join(subfontOut, file), data);
+            fs.writeFileSync(path.join(cacheDir, file), data);
+            fontFiles.add(file);
+          }
         }
         for (const file of fs.readdirSync(pageSubfont)) {
           if (/\.woff2?$/.test(file)) {
@@ -255,12 +307,30 @@ async function worker() {
               path.join(pageSubfont, file),
               path.join(cacheDir, file),
             );
+            fontFiles.add(file);
           }
         }
       }
 
-      if (cssName) {
-        newPages[page] = { hash, css: cssName };
+      if (cssName && css !== null) {
+        const fonts = referencedFonts(css);
+        for (const file of fonts) {
+          if (fontFiles.has(file)) continue;
+          const cachedFont = path.join(cacheDir, file);
+          if (fs.existsSync(cachedFont)) {
+            fs.copyFileSync(cachedFont, path.join(subfontOut, file));
+            fontFiles.add(file);
+          }
+        }
+        const missing = fonts.filter((file) => !fontFiles.has(file));
+        if (missing.length > 0) {
+          throw new Error(
+            `subfont: ${cssName} references missing font files: ${missing.join(", ")}`,
+          );
+        }
+        newPages[page] = { hash, css: cssName, fonts };
+      } else if (cssName) {
+        throw new Error(`subfont: generated stylesheet not found for ${page}`);
       }
 
       for (const file of fs.readdirSync(workDir)) {
@@ -315,14 +385,23 @@ try {
     }
   }
 
-  const keep = new Set(Object.values(newPages).map((entry) => entry.css));
+  const keepCss = new Set(Object.values(newPages).map((entry) => entry.css));
+  const keepFonts = new Set(
+    Object.values(newPages).flatMap((entry) => entry.fonts ?? []),
+  );
   for (const file of fs.readdirSync(cacheDir)) {
-    if (file.startsWith("fonts-") && file.endsWith(".css") && !keep.has(file)) {
+    if (file.startsWith("fonts-") && file.endsWith(".css") && !keepCss.has(file)) {
+      fs.rmSync(path.join(cacheDir, file), { force: true });
+    } else if (/\.woff2?$/.test(file) && !keepFonts.has(file)) {
       fs.rmSync(path.join(cacheDir, file), { force: true });
     }
   }
 
-  const manifest = { version: 1, stylesheetHash, pages: newPages };
+  const manifest = {
+    version: MANIFEST_VERSION,
+    stylesheetHash,
+    pages: newPages,
+  };
   const tempManifest = `${cacheManifest}.tmp`;
   fs.writeFileSync(tempManifest, `${JSON.stringify(manifest, null, 2)}\n`);
   fs.renameSync(tempManifest, cacheManifest);
