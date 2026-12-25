@@ -43,38 +43,95 @@
   {{- end -}}
   {{- $isWebp := eq $ext ".webp" -}}
   {{- $isGif := eq $ext ".gif" -}}
-  {{- $webp := $resource -}}
-  {{- $hasWebp := $isWebp -}}
-  {{- if not $isWebp -}}
-    {{- $webpProcess := "webp" -}}
-    {{- if $isGif -}}
-      {{- /* Direct GIF-to-WebP processing corrupts frames after the first in Hugo; resizing at the same width composites them correctly. */ -}}
-      {{- $webpProcess = printf "resize %dx webp" $naturalWidth -}}
+  {{- if and .responsive (not $isGif) -}}
+    {{- $sizes := .sizes | default "" -}}
+    {{- if not $sizes -}}
+      {{- $displayWidth := $naturalWidth -}}
+      {{- $maxDisplayWidth := .maxDisplayWidth | default 640 -}}
+      {{- if gt $displayWidth $maxDisplayWidth -}}
+        {{- $displayWidth = $maxDisplayWidth -}}
+      {{- end -}}
+      {{- $maxDisplayHeight := .maxDisplayHeight | default 0 -}}
+      {{- if and (gt $maxDisplayHeight 0) (gt $naturalHeight $maxDisplayHeight) -}}
+        {{- $heightLimited := int (math.Floor (div (mul (float $maxDisplayHeight) (float $naturalWidth)) (float $naturalHeight))) -}}
+        {{- if lt $heightLimited $displayWidth -}}
+          {{- $displayWidth = $heightLimited -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $sizes = printf "(max-width: %dpx) calc(100vw - 2rem), %dpx" (add $displayWidth 32) $displayWidth -}}
     {{- end -}}
-    {{- with try ($resource.Process $webpProcess) -}}
-      {{- with .Err -}}
-        {{- warnf "picture.html: skipping WebP for %s: %s" $src . -}}
-      {{- else -}}
-        {{- $webp = .Value -}}
-        {{- $hasWebp = true -}}
+    {{- $widths := slice -}}
+    {{- range $candidate := (slice 320 480 640 960 1280 1600 1920) -}}
+      {{- if le $candidate $naturalWidth -}}
+        {{- $widths = $widths | append $candidate -}}
       {{- end -}}
     {{- end -}}
-  {{- end -}}
-  {{- $avif := $resource -}}
-  {{- $useAvif := false -}}
-  {{- if not $isGif -}}
-    {{- with try ($resource.Process "avif") -}}
-      {{- with .Err -}}
-        {{- warnf "picture.html: skipping AVIF for %s: %s" $src . -}}
+    {{- if not (in $widths $naturalWidth) -}}
+      {{- $widths = $widths | append $naturalWidth -}}
+    {{- end -}}
+    {{- $webpSrcset := slice -}}
+    {{- range $variantWidth := $widths -}}
+      {{- if and $isWebp (eq $variantWidth $naturalWidth) -}}
+        {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" $resource.RelPermalink $variantWidth) -}}
       {{- else -}}
-        {{- $avif = .Value -}}
-        {{- $useAvif = and $hasWebp (lt (len $avif.Content) (len $webp.Content)) -}}
+        {{- with try ($resource.Process (printf "resize %dx webp" $variantWidth)) -}}
+          {{- with .Err -}}
+            {{- warnf "picture.html: skipping WebP %dx for %s: %s" $variantWidth $src . -}}
+          {{- else -}}
+            {{- $webpSrcset = $webpSrcset | append (printf "%s %dw" .Value.RelPermalink $variantWidth) -}}
+          {{- end -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
-  {{- end -}}
+    {{- $avifSrcset := slice -}}
+    {{- range $variantWidth := $widths -}}
+      {{- with try ($resource.Process (printf "resize %dx avif" $variantWidth)) -}}
+        {{- with .Err -}}
+          {{- warnf "picture.html: skipping AVIF %dx for %s: %s" $variantWidth $src . -}}
+        {{- else -}}
+          {{- $avifSrcset = $avifSrcset | append (printf "%s %dw" .Value.RelPermalink $variantWidth) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+<picture>
+{{- if $avifSrcset }}<source srcset="{{ delimit $avifSrcset ", " }}" sizes="{{ $sizes }}" type="image/avif">{{ end -}}
+{{- if and (not $isWebp) $webpSrcset }}<source srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}" type="image/webp">{{ end -}}
+<img src="{{ $resource.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }}{{ if and $isWebp $webpSrcset }} srcset="{{ delimit $webpSrcset ", " }}" sizes="{{ $sizes }}"{{ end }} loading="{{ .loading | default "lazy" }}" fetchpriority="{{ .fetchpriority | default ""}}">
+</picture>
+  {{- else -}}
+    {{- $webp := $resource -}}
+    {{- $hasWebp := $isWebp -}}
+    {{- if not $isWebp -}}
+      {{- $webpProcess := "webp" -}}
+      {{- if $isGif -}}
+        {{- /* Direct GIF-to-WebP processing corrupts frames after the first in Hugo; resizing at the same width composites them correctly. */ -}}
+        {{- $webpProcess = printf "resize %dx webp" $naturalWidth -}}
+      {{- end -}}
+      {{- with try ($resource.Process $webpProcess) -}}
+        {{- with .Err -}}
+          {{- warnf "picture.html: skipping WebP for %s: %s" $src . -}}
+        {{- else -}}
+          {{- $webp = .Value -}}
+          {{- $hasWebp = true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $avif := $resource -}}
+    {{- $useAvif := false -}}
+    {{- if not $isGif -}}
+      {{- with try ($resource.Process "avif") -}}
+        {{- with .Err -}}
+          {{- warnf "picture.html: skipping AVIF for %s: %s" $src . -}}
+        {{- else -}}
+          {{- $avif = .Value -}}
+          {{- $useAvif = and $hasWebp (lt (len $avif.Content) (len $webp.Content)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
 <picture>
 {{- if $useAvif }}<source srcset="{{ $avif.RelPermalink }}" type="image/avif">{{ end -}}
 {{- if and $hasWebp (not $isWebp) }}<source srcset="{{ $webp.RelPermalink }}" type="image/webp">{{ end -}}
 <img src="{{ $resource.RelPermalink }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ with .title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ .loading | default "lazy" }}" fetchpriority="{{ .fetchpriority | default ""}}">
 </picture>
+  {{- end -}}
 {{- end -}}
