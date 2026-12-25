@@ -1,12 +1,17 @@
 (() => {
+  const reveal = () => {
+    document.documentElement.classList.remove("memos-pending");
+  };
   const mount = document.getElementById("memos");
   const pool = document.getElementById("memos-pool");
   if (!mount || !pool) {
+    reveal();
     return;
   }
 
   const items = pool.content.children;
   if (!items.length) {
+    reveal();
     return;
   }
 
@@ -30,4 +35,6 @@
   if (image?.complete) {
     node.style.visibility = "";
   }
+
+  reveal();
 })();

@@ -401,6 +401,10 @@ article img {
   margin-inline: auto;
 }
 
+html.memos-pending body > * {
+  visibility: hidden;
+}
+
 blockquote {
   margin-block: 1rem;
   margin-inline: 0;

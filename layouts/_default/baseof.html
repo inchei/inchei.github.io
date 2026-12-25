@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<html lang="{{ site.Language.Locale }}"{{ if .IsHome }} class="memos-pending"{{ end }}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
@@ -18,9 +18,9 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="RSS">
-<script src="{{ (resources.Get "memos.js" | minify | fingerprint).RelPermalink }}" blocking="render" async></script>
+{{ if .IsHome }}<script defer src="{{ (resources.Get "memos.js" | minify | fingerprint).RelPermalink }}" onerror="document.documentElement.classList.remove('memos-pending')"></script>{{ end }}
 <script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch{}</script>
-<noscript><style>.noscript { display: none !important; }</style></noscript>
+<noscript><style>.noscript { display: none !important; }html.memos-pending body > * { visibility: visible !important; }</style></noscript>
 </head>
 <body{{ if .IsPage }} class="h-entry"{{ end }}>
 <header{{ if .Params.extra.cover }} class="has-cover"{{ end }}>
