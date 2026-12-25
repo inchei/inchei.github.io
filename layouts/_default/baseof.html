@@ -26,7 +26,7 @@
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
 <footer>
-{{ if .IsHome }}<details><summary>別的博客</summary><ul>{{ range site.Params.links }}<li><a href="{{ .url }}" target="_blank">{{ .name }}</a> — {{ .description }}</li>{{ end }}</ul></details>
+{{ if .IsHome }}<details><summary>別的博客</summary><ul>{{ range site.Params.links }}<li><a href="{{ .url }}" target="_blank">{{ .name }}</a> — {{ .description }}</li>{{ end }}</ul><p>亦可參見 <a href="https://assets.iccci.cc.cd/cgi-bin/opml.cgi" target="_blank">OPML</a>。</p></details>
 <details><summary>關於與聯繫方式</summary>
 <blockquote>想要我的個人信息和聯繫方式嗎？那就到網絡上找吧，我全都準備好了。</blockquote>
 </details>
