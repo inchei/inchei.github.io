@@ -14,6 +14,9 @@
 <link href="{{ .Permalink }}"/>
 <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</published>
 <updated>{{ (time.AsTime (default .Date .Params.updated)).Format "2006-01-02T15:04:05Z07:00" }}</updated>
-<content type="html"><![CDATA[{{ .Content | safeHTML }}]]></content>
+{{- $content := .Content -}}
+{{- $content = $content | replaceRE `(?s)<span\b[^>]*class="sidenote"[^>]*>((?:[^<]|<span\b[^>]*>(?:[^<]|<[^>]+>)*?</span>|<[^>]+>)*?)</span>` `（${1}）` -}}
+{{- $content = $content | replaceRE `(?s)<aside(?:\s[^>]*)?>(.*?)</aside>` `（${1}）` -}}
+<content type="html"><![CDATA[{{ $content | safeHTML }}]]></content>
 </entry>{{ end }}
 </feed>
